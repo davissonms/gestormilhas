@@ -1,3 +1,18 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+current_phase: 1 — Foundation + Auth Slice
+current_plan: none (awaiting `/gsd-plan-phase 1`)
+status: planning
+last_updated: "2026-06-12T01:56:43.675Z"
+progress:
+  total_phases: 6
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+---
+
 # STATE — GestorMilhas
 
 ## Project Reference
@@ -61,7 +76,7 @@
 
 ## Session Continuity
 
-- **Last session:** 2026-06-11 — Project initialization completed: PROJECT.md, REQUIREMENTS.md (69 v1 reqs), ROADMAP.md (6 phases), STATE.md created.
+- **Last session:** 2026-06-12T01:56:43.670Z
 - **Next action:** `/gsd-plan-phase 1` to decompose Phase 1 (Foundation + Auth Slice) into executable plans.
 - **Files of interest:**
   - `.planning/ROADMAP.md` — 6-phase vertical structure
