@@ -1,0 +1,135 @@
+// GestorMilhas — Phase 1 schema (D-13 .. D-18).
+// Multi-tenant: every model except Tenant carries tenant_id.
+// All UUID PKs (gen_random_uuid()), all TIMESTAMPTZ, all soft-delete + audit columns
+// (except AuditLog which is append-only).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pgcrypto, uuidOssp(map: "uuid-ossp")]
+}
+
+enum Role {
+  admin
+  operador
+}
+
+enum TenantStatus {
+  ativo
+  suspenso
+}
+
+model Tenant {
+  id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nome       String
+  slug       String       @unique
+  timezone   String       @default("America/Sao_Paulo")
+  config     Json         @default("{}")
+  status     TenantStatus @default(ativo)
+  created_at DateTime     @default(now()) @db.Timestamptz
+  updated_at DateTime     @updatedAt @db.Timestamptz
+  created_by String?      @db.Uuid
+  updated_by String?      @db.Uuid
+  deleted_at DateTime?    @db.Timestamptz
+  deleted_by String?      @db.Uuid
+
+  users          User[]
+  audit_logs     AuditLog[]
+  refresh_tokens RefreshToken[]
+  pii_smokes     Phase1PiiSmoke[]
+
+  @@map("tenants")
+}
+
+model User {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id     String   @db.Uuid
+  email         String
+  password_hash String
+  nome          String
+  role          Role     @default(operador)
+  ativo         Boolean  @default(true)
+  created_at    DateTime @default(now()) @db.Timestamptz
+  updated_at    DateTime @updatedAt @db.Timestamptz
+  created_by    String?  @db.Uuid
+  updated_by    String?  @db.Uuid
+  deleted_at    DateTime? @db.Timestamptz
+  deleted_by    String?  @db.Uuid
+
+  tenant         Tenant         @relation(fields: [tenant_id], references: [id])
+  refresh_tokens RefreshToken[]
+
+  // Naive unique index — converted to LOWER(email) functional, partial (soft-delete)
+  // in follow-up migration 00000000000001_lower_email_index.
+  @@unique([tenant_id, email], map: "user_tenant_email_unique")
+  @@index([tenant_id])
+  @@map("users")
+}
+
+model AuditLog {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id   String   @db.Uuid
+  user_id     String?  @db.Uuid
+  action      String
+  entity_type String?
+  entity_id   String?  @db.Uuid
+  ip          String?
+  user_agent  String?
+  payload     Json     @default("{}")
+  created_at  DateTime @default(now()) @db.Timestamptz
+  created_by  String?  @db.Uuid
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id])
+
+  @@index([tenant_id, created_at(sort: Desc)])
+  @@index([action, created_at(sort: Desc)])
+  @@map("audit_logs")
+}
+
+model RefreshToken {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id  String    @db.Uuid
+  user_id    String    @db.Uuid
+  token_hash String    @unique
+  expires_at DateTime  @db.Timestamptz
+  revoked_at DateTime? @db.Timestamptz
+  created_at DateTime  @default(now()) @db.Timestamptz
+  updated_at DateTime  @updatedAt @db.Timestamptz
+  created_by String?   @db.Uuid
+  updated_by String?   @db.Uuid
+  deleted_at DateTime? @db.Timestamptz
+  deleted_by String?   @db.Uuid
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id])
+  user   User   @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+  @@index([tenant_id])
+  @@map("refresh_tokens")
+}
+
+// Phase 1 PII encryption smoke test target. Removed in Phase 2 when real
+// `clientes` / `passageiros` tables arrive and consume encryptPII().
+model Phase1PiiSmoke {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id           String   @db.Uuid
+  label               String
+  cpf_enc             Bytes?
+  passaporte_enc      Bytes?
+  data_nascimento_enc Bytes?
+  created_at          DateTime @default(now()) @db.Timestamptz
+  updated_at          DateTime @updatedAt @db.Timestamptz
+  created_by          String?  @db.Uuid
+  updated_by          String?  @db.Uuid
+  deleted_at          DateTime? @db.Timestamptz
+  deleted_by          String?  @db.Uuid
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id])
+
+  @@map("phase1_pii_smoke")
+}
