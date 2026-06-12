@@ -14,16 +14,16 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 
 ### M1 — Clientes
 
-- [ ] **CLI-01**: Gestor pode criar um cliente com nome, sobrenome, CPF (único por tenant, com dígito verificador), data de nascimento, e-mail, telefone, passaporte (nº + validade), data de adesão, data de renovação, origem de indicação, status (ativo/inativo/pausado), observações
-- [ ] **CLI-02**: Sistema exibe idade do cliente calculada automaticamente a partir de `data_nascimento` (nunca armazenada)
-- [ ] **CLI-03**: Gestor pode editar e arquivar (soft-delete) um cliente
-- [ ] **CLI-04**: Gestor pode ver a timeline/histórico de um cliente agregando emissões, transferências, demandas concluídas, atualizações de saldo em ordem cronológica (PRD §6.8)
+- [x] **CLI-01**: Gestor pode criar um cliente com nome, sobrenome, CPF (único por tenant, com dígito verificador), data de nascimento, e-mail, telefone, passaporte (nº + validade), data de adesão, data de renovação, origem de indicação, status (ativo/inativo/pausado), observações
+- [x] **CLI-02**: Sistema exibe idade do cliente calculada automaticamente a partir de `data_nascimento` (nunca armazenada)
+- [x] **CLI-03**: Gestor pode editar e arquivar (soft-delete) um cliente
+- [x] **CLI-04**: Gestor pode ver a timeline/histórico de um cliente agregando emissões, transferências, demandas concluídas, atualizações de saldo em ordem cronológica (PRD §6.8)
 - [ ] **CLI-05**: Gestor pode gerar link público de formulário de onboarding; o cliente acessa sem login, preenche dados pessoais + passaporte + passageiros + programas que possui; respostas ficam em fila de revisão
 - [ ] **CLI-06**: Gestor pode revisar respostas de onboarding e clicar "Importar" para criar/atualizar cliente + passageiros + contas_programa (nada entra sem revisão)
 
 ### M2 — Passageiros
 
-- [ ] **PAX-01**: Ao criar um cliente, sistema cria automaticamente um passageiro `is_titular = true` espelhando os dados do cliente
+- [x] **PAX-01**: Ao criar um cliente, sistema cria automaticamente um passageiro `is_titular = true` espelhando os dados do cliente
 - [ ] **PAX-02**: Gestor pode adicionar passageiros adicionais ao cliente (frequentes/familiares) com nome, sobrenome, data de nascimento, CPF, passaporte, parentesco
 - [ ] **PAX-03**: Em qualquer fluxo de emissão, passageiros são selecionados a partir da lista do cliente (nunca redigitados)
 
@@ -150,13 +150,13 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | CORE-01 | Phase 1 | Complete |
 | CORE-02 | Phase 1 | Complete |
 | CORE-03 | Phase 1 | Complete |
-| CLI-01  | Phase 2 | Pending |
-| CLI-02  | Phase 2 | Pending |
-| CLI-03  | Phase 2 | Pending |
-| CLI-04  | Phase 2 | Pending |
+| CLI-01  | Phase 2 | Complete |
+| CLI-02  | Phase 2 | Complete |
+| CLI-03  | Phase 2 | Complete |
+| CLI-04  | Phase 2 | Complete |
 | CLI-05  | Phase 2 | Pending |
 | CLI-06  | Phase 2 | Pending |
-| PAX-01  | Phase 2 | Pending |
+| PAX-01  | Phase 2 | Complete |
 | PAX-02  | Phase 2 | Pending |
 | PAX-03  | Phase 2 | Pending |
 | PROG-01 | Phase 3 | Pending |

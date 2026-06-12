@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 02
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: "Plan 02-01 complete — schema + cpf_hash + ESLint rule shipped"
-last_updated: "2026-06-12T14:30:00.000Z"
+stopped_at: "Plan 02-02 complete — 7 cliente endpoints shipped + 53 new tests green"
+last_updated: "2026-06-12T15:00:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 12
-  completed_plans: 6
-  percent: 50
+  completed_plans: 7
+  percent: 58
 ---
 
 # STATE — GestorMilhas
@@ -28,24 +28,24 @@ progress:
 ## Current Position
 
 Phase: 02 (clientes-passageiros-onboarding) — EXECUTING
-Plan: 2 of 7
-Next: Plan 02-02 — Clientes API (7 endpoints: list/create/get/patch/archive/restore/historico).
+Plan: 3 of 7
+Next: Plan 02-03 — Passageiros API (CRUD + 1-titular-per-cliente guard).
 
 - **Current phase:** 02
-- **Current plan:** 2
-- **Status:** Executing Phase 02 (1/7 plans complete)
-- **Progress:** Phase 1/6 complete; Plan 02-01 shipped (Cliente/Passageiro/FormularioOnboarding schema + cpf_hash + ESLint rule + bypass route removed; 81/81 tests green).
+- **Current plan:** 3
+- **Status:** Executing Phase 02 (2/7 plans complete)
+- **Progress:** Phase 1/6 complete; Plans 02-01..02-02 shipped (schema foundation + 7 cliente endpoints + cascade soft-delete/restore + typed historico contract; 134/134 tests green).
 
 ```
-[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 1/7 plans)
+[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 2/7 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 1/6 (Phase 1 ✓)
-- Requirements complete: 10/69 (Phase 1 + CLI-01, SEC-04 from 02-01)
-- Plans complete: 6 (01-01..01-05 Phase 1; 02-01 schema foundation)
-- Last activity: 2026-06-12 (plan 02-01 executed; 81/81 tests green; migration applied to dev+test DBs)
+- Requirements complete: 14/69 (Phase 1 + CLI-01..04, PAX-01, SEC-04)
+- Plans complete: 7 (01-01..01-05 Phase 1; 02-01 schema foundation; 02-02 clientes API)
+- Last activity: 2026-06-12 (plan 02-02 executed; 134/134 tests green; 7 cliente endpoints shipped)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -55,6 +55,7 @@ Next: Plan 02-02 — Clientes API (7 endpoints: list/create/get/patch/archive/re
 | 01    | 04   | ~12 min  | 2     | 19    | 2       |
 | 01    | 05   | ~18 min  | 3     | 6     | 4       |
 | 02    | 01   | ~30 min  | 3     | 25    | 3       |
+| 02    | 02   | ~30 min  | 3     | 18    | 3       |
 
 ## Accumulated Context
 
@@ -91,9 +92,9 @@ Next: Plan 02-02 — Clientes API (7 endpoints: list/create/get/patch/archive/re
 
 ## Session Continuity
 
-- **Last session:** 2026-06-12T14:30:00.000Z
-- **Stopped at:** Plan 02-01 complete (schema + cpf_hash + ESLint rule shipped)
-- **Next action:** Execute Plan 02-02 — Clientes API (7 endpoints).
+- **Last session:** 2026-06-12T15:00:00.000Z
+- **Stopped at:** Plan 02-02 complete (7 cliente endpoints + cascade soft-delete + typed historico contract)
+- **Next action:** Execute Plan 02-03 — Passageiros API (CRUD with 1-titular-per-cliente guard).
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
@@ -104,4 +105,4 @@ Next: Plan 02-02 — Clientes API (7 endpoints: list/create/get/patch/archive/re
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-12 — plan 02-01 executed; Phase 2 schema foundation shipped.*
+*Last updated: 2026-06-12 — plan 02-02 executed; 7 cliente endpoints shipped; 134/134 tests green.*
