@@ -61,7 +61,7 @@ Plans:
 - [x] 01-01-PLAN.md — Monorepo scaffold (pnpm workspaces, configs, Docker Compose, root scripts, README) — see [01-01-SUMMARY.md](./phases/01-foundation-auth-slice/01-01-SUMMARY.md)
 - [x] 01-02-PLAN.md — Shared contracts (ApiResponse, Zod schemas) + Huashu Design system (tokens + 7 UI primitives) — see [01-02-SUMMARY.md](./phases/01-foundation-auth-slice/01-02-SUMMARY.md)
 - [x] 01-03-PLAN.md — API foundation: Prisma schema + tenant middleware + audit + PII encryption + auth routes + integration tests — see [01-03-SUMMARY.md](./phases/01-foundation-auth-slice/01-03-SUMMARY.md)
-- [ ] 01-04-PLAN.md — Web app: /login + /clientes (empty) + /logout with RequireAuth, apiClient, AppShell
+- [x] 01-04-PLAN.md — Web app: /login + /clientes (empty) + /logout with RequireAuth, apiClient, AppShell — see [01-04-SUMMARY.md](./phases/01-foundation-auth-slice/01-04-SUMMARY.md)
 - [ ] 01-05-PLAN.md — CI + seeds + walking-skeleton smoke proof
 **SKELETON.md:** [01-SKELETON.md](./phases/01-foundation-auth-slice/01-SKELETON.md)
 **UI hint:** yes
@@ -154,7 +154,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Auth Slice | 2/5 | In progress | - |
+| 1. Foundation + Auth Slice | 4/5 | In progress | - |
 | 2. Clientes + Passageiros + Onboarding | 0/? | Not started | - |
 | 3. Contas-Programa + Livro-Caixa | 0/? | Not started | - |
 | 4. Emissões | 0/? | Not started | - |
@@ -167,4 +167,4 @@ Plans:
 
 All 69 v1 requirements (CORE/CLI/PAX/PROG/LC/EMI/TRF/CLB/DEM/PRT/LEM/UX/SEC) mapped to exactly one phase. See `.planning/REQUIREMENTS.md` traceability table.
 
-*Last updated: 2026-06-12 — plan 01-02 (shared contracts + Huashu Design system) executed.*
+*Last updated: 2026-06-12 — plan 01-04 (web app /login + /clientes + RequireAuth) executed.*

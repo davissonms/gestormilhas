@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 01
-current_plan: 4
+current_plan: 5
 status: executing
-last_updated: "2026-06-12T04:10:00.000Z"
+last_updated: "2026-06-12T04:30:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 5
-  completed_plans: 3
-  percent: 10
+  completed_plans: 4
+  percent: 13
 ---
 
 # STATE — GestorMilhas
@@ -27,29 +27,30 @@ progress:
 ## Current Position
 
 Phase: 01 (foundation-auth-slice) — EXECUTING
-Plan: 4 of 5 (plans 01-01, 01-02, 01-03 complete)
+Plan: 5 of 5 (plans 01-01, 01-02, 01-03, 01-04 complete)
 
 - **Current phase:** 01
-- **Current plan:** 4
+- **Current plan:** 5
 - **Status:** Executing Phase 01
-- **Progress:** Phase 0/6 complete; plan 3/5 of Phase 1 done.
+- **Progress:** Phase 0/6 complete; plan 4/5 of Phase 1 done.
 
 ```
-[~][ ][ ][ ][ ][ ]   0/6 phases (Phase 1: 3/5 plans)
+[~][ ][ ][ ][ ][ ]   0/6 phases (Phase 1: 4/5 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 0/6
-- Requirements complete: 6/69 (CORE-01, CORE-02, CORE-03, SEC-01, SEC-02, SEC-05 — all proved by 01-03 integration tests)
-- Plans complete: 3 (01-01 monorepo scaffold; 01-02 shared contracts + Huashu UI; 01-03 API foundation + auth slice)
-- Last activity: 2026-06-12 (plan 01-03 executed)
+- Requirements complete: 8/69 (CORE-01, CORE-02, CORE-03, SEC-01, SEC-02, SEC-05 from 01-03; UX-01, UX-02 from 01-04)
+- Plans complete: 4 (01-01 monorepo scaffold; 01-02 shared contracts + Huashu UI; 01-03 API foundation + auth slice; 01-04 web /login + /clientes + RequireAuth)
+- Last activity: 2026-06-12 (plan 01-04 executed)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
 | 01    | 01   | ~3 min   | 2     | 16    | 2       |
 | 01    | 02   | ~9 min   | 3     | 33    | 3       |
 | 01    | 03   | ~22 min  | 3     | 34    | 4       |
+| 01    | 04   | ~12 min  | 2     | 19    | 2       |
 
 ## Accumulated Context
 
@@ -86,17 +87,18 @@ Plan: 4 of 5 (plans 01-01, 01-02, 01-03 complete)
 
 ## Session Continuity
 
-- **Last session:** 2026-06-12T04:10:00.000Z
-- **Stopped at:** Completed plan 01-03 (Fastify+Prisma API, tenant `$extends` middleware, audit helper, pgcrypto PII encryption, argon2id+JWT auth, /clientes placeholder, 21/21 integration tests green)
-- **Next action:** Execute plan 01-04 — Web app (login form, RequireAuth guard, /clientes page, /logout action, apiClient with refresh-on-401, AppShell composition).
+- **Last session:** 2026-06-12T04:30:00.000Z
+- **Stopped at:** Completed plan 01-04 (Vite+React 18 web app — /login + /clientes empty state + RequireAuth guard + typed apiClient with single-flight refresh-on-401, in-memory authStorage, 9/9 component tests green, prod build 367 KB JS gzip 114 KB)
+- **Next action:** Execute plan 01-05 — CI + seeds + walking-skeleton smoke proof.
 - **Files of interest:**
-  - `.planning/phases/01-foundation-auth-slice/01-02-SUMMARY.md` — what just shipped
-  - `.planning/phases/01-foundation-auth-slice/01-03-PLAN.md` — next plan
+  - `.planning/phases/01-foundation-auth-slice/01-04-SUMMARY.md` — what just shipped
+  - `.planning/phases/01-foundation-auth-slice/01-05-PLAN.md` — next plan
   - `.planning/phases/01-foundation-auth-slice/01-SKELETON.md` — cross-cutting contracts
-  - `packages/shared/src/api-envelope.ts` — `ApiResponse<T>` (consumed by 01-03 handlers)
-  - `packages/shared/src/schemas/auth.ts` — `loginSchema` / `refreshSchema` (consumed by 01-03 routes)
-  - `packages/ui/src/tokens.ts` — Huashu tokens (consumed by 01-04 web app)
+  - `apps/web/src/lib/api-client.ts` — typed envelope client + refresh singleton (F-1)
+  - `apps/web/src/router.tsx` — route table (/login, /logout, /, /clientes, *)
+  - `apps/web/src/features/auth/LoginPage.tsx` — /login view
+  - `apps/web/src/features/clientes/ClientesPage.tsx` — /clientes view
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-12 — plan 01-02 executed.*
+*Last updated: 2026-06-12 — plan 01-04 executed.*
