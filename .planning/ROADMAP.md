@@ -60,7 +60,7 @@ Estes contratos são estabelecidos na Phase 1 e NÃO devem ser re-decididos nas 
 Plans:
 - [x] 01-01-PLAN.md — Monorepo scaffold (pnpm workspaces, configs, Docker Compose, root scripts, README) — see [01-01-SUMMARY.md](./phases/01-foundation-auth-slice/01-01-SUMMARY.md)
 - [x] 01-02-PLAN.md — Shared contracts (ApiResponse, Zod schemas) + Huashu Design system (tokens + 7 UI primitives) — see [01-02-SUMMARY.md](./phases/01-foundation-auth-slice/01-02-SUMMARY.md)
-- [ ] 01-03-PLAN.md — API foundation: Prisma schema + tenant middleware + audit + PII encryption + auth routes + integration tests
+- [x] 01-03-PLAN.md — API foundation: Prisma schema + tenant middleware + audit + PII encryption + auth routes + integration tests — see [01-03-SUMMARY.md](./phases/01-foundation-auth-slice/01-03-SUMMARY.md)
 - [ ] 01-04-PLAN.md — Web app: /login + /clientes (empty) + /logout with RequireAuth, apiClient, AppShell
 - [ ] 01-05-PLAN.md — CI + seeds + walking-skeleton smoke proof
 **SKELETON.md:** [01-SKELETON.md](./phases/01-foundation-auth-slice/01-SKELETON.md)
