@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 02
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: "Plan 02-02 complete — 7 cliente endpoints shipped + 53 new tests green"
-last_updated: "2026-06-12T15:00:00.000Z"
+stopped_at: "Plan 02-03 complete — 4 passageiro endpoints shipped + 34 new tests green"
+last_updated: "2026-06-12T16:00:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 12
-  completed_plans: 7
-  percent: 58
+  completed_plans: 8
+  percent: 67
 ---
 
 # STATE — GestorMilhas
@@ -28,24 +28,24 @@ progress:
 ## Current Position
 
 Phase: 02 (clientes-passageiros-onboarding) — EXECUTING
-Plan: 3 of 7
-Next: Plan 02-03 — Passageiros API (CRUD + 1-titular-per-cliente guard).
+Plan: 4 of 7
+Next: Plan 02-04 — Onboarding público (formulário token-based + LGPD + fila de revisão + importar).
 
 - **Current phase:** 02
-- **Current plan:** 3
-- **Status:** Executing Phase 02 (2/7 plans complete)
-- **Progress:** Phase 1/6 complete; Plans 02-01..02-02 shipped (schema foundation + 7 cliente endpoints + cascade soft-delete/restore + typed historico contract; 134/134 tests green).
+- **Current plan:** 4
+- **Status:** Executing Phase 02 (3/7 plans complete)
+- **Progress:** Phase 1/6 complete; Plans 02-01..02-03 shipped (schema foundation + 7 cliente endpoints + 4 passageiro endpoints; titular uniqueness enforced at 3 layers; 168/168 tests green).
 
 ```
-[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 2/7 plans)
+[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 3/7 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 1/6 (Phase 1 ✓)
-- Requirements complete: 14/69 (Phase 1 + CLI-01..04, PAX-01, SEC-04)
-- Plans complete: 7 (01-01..01-05 Phase 1; 02-01 schema foundation; 02-02 clientes API)
-- Last activity: 2026-06-12 (plan 02-02 executed; 134/134 tests green; 7 cliente endpoints shipped)
+- Requirements complete: 16/69 (Phase 1 + CLI-01..04, PAX-01..03, SEC-04)
+- Plans complete: 8 (01-01..01-05 Phase 1; 02-01 schema foundation; 02-02 clientes API; 02-03 passageiros API)
+- Last activity: 2026-06-12 (plan 02-03 executed; 168/168 tests green; 4 passageiro endpoints shipped)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -56,6 +56,7 @@ Next: Plan 02-03 — Passageiros API (CRUD + 1-titular-per-cliente guard).
 | 01    | 05   | ~18 min  | 3     | 6     | 4       |
 | 02    | 01   | ~30 min  | 3     | 25    | 3       |
 | 02    | 02   | ~30 min  | 3     | 18    | 3       |
+| 02    | 03   | ~25 min  | 2     | 8     | 2       |
 
 ## Accumulated Context
 

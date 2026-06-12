@@ -83,7 +83,7 @@ Plans:
 Plans:
 - [x] 02-01-PLAN.md — Schema (Cliente/Passageiro/FormularioOnboarding) + Phase1PiiSmoke cleanup + cpfHash + shared CPF util + ESLint custom rule (F-2 closure) — see [02-01-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-01-SUMMARY.md)
 - [x] 02-02-PLAN.md — Clientes API (7 endpoints: list/create/get/patch/archive/restore/historico) + auto-criação passageiro titular + idade derivada + soft-delete cascade — see [02-02-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-02-SUMMARY.md)
-- [ ] 02-03-PLAN.md — Passageiros API (CRUD com regra 1-titular-por-cliente + proteção delete titular)
+- [x] 02-03-PLAN.md — Passageiros API (CRUD com regra 1-titular-por-cliente + proteção delete titular) — see [02-03-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-03-SUMMARY.md)
 - [ ] 02-04-PLAN.md — Onboarding API (link + QR + estado-machine + público submit com LGPD capture server-side + importação idempotente por cpf_hash + rate-limit dedicado)
 - [ ] 02-05-PLAN.md — Clientes UI (7 primitivos novos em @gestormilhas/ui + 4 páginas web /clientes/* com tabs Dados/Passageiros/Timeline)
 - [ ] 02-06-PLAN.md — Onboarding UI (PublicLayout + form público com LGPD + fila gestor + review/import/discard pages)
@@ -163,7 +163,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Auth Slice | 5/5 | ✓ Complete | 2026-06-12 |
-| 2. Clientes + Passageiros + Onboarding | 2/7 | Executing | - |
+| 2. Clientes + Passageiros + Onboarding | 3/7 | Executing | - |
 | 3. Contas-Programa + Livro-Caixa | 0/? | Not started | - |
 | 4. Emissões | 0/? | Not started | - |
 | 5. Transferências + Clube + Expirações + Jobs | 0/? | Not started | - |

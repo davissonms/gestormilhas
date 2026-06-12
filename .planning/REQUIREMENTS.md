@@ -24,8 +24,8 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 ### M2 — Passageiros
 
 - [x] **PAX-01**: Ao criar um cliente, sistema cria automaticamente um passageiro `is_titular = true` espelhando os dados do cliente
-- [ ] **PAX-02**: Gestor pode adicionar passageiros adicionais ao cliente (frequentes/familiares) com nome, sobrenome, data de nascimento, CPF, passaporte, parentesco
-- [ ] **PAX-03**: Em qualquer fluxo de emissão, passageiros são selecionados a partir da lista do cliente (nunca redigitados)
+- [x] **PAX-02**: Gestor pode adicionar passageiros adicionais ao cliente (frequentes/familiares) com nome, sobrenome, data de nascimento, CPF, passaporte, parentesco
+- [x] **PAX-03**: Em qualquer fluxo de emissão, passageiros são selecionados a partir da lista do cliente (nunca redigitados)
 
 ### M3 — Programas & Saldos
 
@@ -157,8 +157,8 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | CLI-05  | Phase 2 | Pending |
 | CLI-06  | Phase 2 | Pending |
 | PAX-01  | Phase 2 | Complete |
-| PAX-02  | Phase 2 | Pending |
-| PAX-03  | Phase 2 | Pending |
+| PAX-02  | Phase 2 | Complete |
+| PAX-03  | Phase 2 | Complete |
 | PROG-01 | Phase 3 | Pending |
 | PROG-02 | Phase 3 | Pending |
 | PROG-03 | Phase 3 | Pending |
