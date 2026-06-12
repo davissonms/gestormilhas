@@ -40,7 +40,8 @@ Thumbs.db
 prisma/migrations/dev.db-*
 
 # Huashu Design reference clone (kept out of repo per D-21)
-packages/ui/huashu-source/
+packages/ui/huashu-source/*
+!packages/ui/huashu-source/.gitkeep
 
 # TypeScript build info
 *.tsbuildinfo
