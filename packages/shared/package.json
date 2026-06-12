@@ -13,7 +13,9 @@
     "./schemas/auth": "./src/schemas/auth.ts",
     "./schemas/pagination": "./src/schemas/pagination.ts",
     "./schemas/clientes": "./src/schemas/clientes.ts",
+    "./schemas/onboarding": "./src/schemas/onboarding.ts",
     "./types/jwt-payload": "./src/types/jwt-payload.ts",
+    "./types/onboarding": "./src/types/onboarding.ts",
     "./types/historico": "./src/types/historico.ts",
     "./cpf": "./src/cpf.ts",
     "./age": "./src/age.ts"
