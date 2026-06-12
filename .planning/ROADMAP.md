@@ -79,7 +79,15 @@ Plans:
   3. Gestor consegue editar e arquivar (soft-delete) um cliente; o cliente arquivado some das listagens mas permanece no banco.
   4. Gestor abre a página de um cliente e vê uma timeline cronológica agregando seu histórico (vazio no MVP até as próximas fases populá-lo).
   5. Gestor gera um link público de onboarding; um cliente acessa sem login, preenche dados + passageiros + programas, aceita LGPD (com timestamp + IP gravados); gestor revisa a resposta na fila e clica "Importar" para criar/atualizar o cadastro.
-**Plans:** TBD
+**Plans:** 7 plans
+Plans:
+- [ ] 02-01-PLAN.md — Schema (Cliente/Passageiro/FormularioOnboarding) + Phase1PiiSmoke cleanup + cpfHash + shared CPF util + ESLint custom rule (F-2 closure)
+- [ ] 02-02-PLAN.md — Clientes API (7 endpoints: list/create/get/patch/archive/restore/historico) + auto-criação passageiro titular + idade derivada + soft-delete cascade
+- [ ] 02-03-PLAN.md — Passageiros API (CRUD com regra 1-titular-por-cliente + proteção delete titular)
+- [ ] 02-04-PLAN.md — Onboarding API (link + QR + estado-machine + público submit com LGPD capture server-side + importação idempotente por cpf_hash + rate-limit dedicado)
+- [ ] 02-05-PLAN.md — Clientes UI (7 primitivos novos em @gestormilhas/ui + 4 páginas web /clientes/* com tabs Dados/Passageiros/Timeline)
+- [ ] 02-06-PLAN.md — Onboarding UI (PublicLayout + form público com LGPD + fila gestor + review/import/discard pages)
+- [ ] 02-07-PLAN.md — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade
 **UI hint:** yes
 
 ---

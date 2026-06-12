@@ -248,3 +248,24 @@ Each Phase 1 requirement is addressed by one or more PLAN files. Plans live at `
 
 **Coverage assertion:** All 8 Phase 1 REQ-IDs are covered by at least one PLAN task with a verification command. None are deferred. None are simplified.
 
+
+---
+
+## Plan References (Phase 2)
+
+Each Phase 2 requirement is addressed by one or more PLAN files. Plans live at `.planning/phases/02-clientes-passageiros-onboarding/`.
+
+| REQ-ID | Plan(s) | Specific Tasks |
+|--------|---------|----------------|
+| CLI-01 | 02-01-PLAN, 02-02-PLAN, 02-05-PLAN | 02-01 Task 2 (schema Cliente + migrate); 02-02 Task 3 (POST /clientes + integration tests); 02-05 Task 3 (ClienteFormPage + form validation) |
+| CLI-02 | 02-02-PLAN, 02-05-PLAN | 02-02 Task 1 (idade() lib + age.test.ts); 02-02 Task 3 (serializeCliente includes idade, NOT persisted); 02-05 Task 3 (ClienteDetailPage exibe idade) |
+| CLI-03 | 02-02-PLAN, 02-05-PLAN | 02-02 Task 2 (archiveCliente + restoreCliente services with cascade); 02-02 Task 3 (clientes-soft-delete.test.ts admin-only DELETE); 02-05 Task 3 (Modal confirmação archive/restore) |
+| CLI-04 | 02-02-PLAN, 02-05-PLAN | 02-02 Task 1 (TimelineEvent type discriminated union); 02-02 Task 3 (GET /clientes/:id/historico empty response); 02-05 Task 3 (TimelineTab EmptyState) |
+| CLI-05 | 02-04-PLAN, 02-06-PLAN | 02-04 Task 1 (token + QR + state machine); 02-04 Task 2 (POST /onboarding/links + onboarding-link.test.ts); 02-04 Task 3 (GET /public/onboarding/:token); 02-06 Task 2 (OnboardingPublicPage); 02-06 Task 3 (OnboardingLinkPage) |
+| CLI-06 | 02-04-PLAN, 02-06-PLAN | 02-04 Task 1 (importOnboarding transactional upsert by cpf_hash); 02-04 Task 2 (onboarding-import.test.ts idempotência); 02-06 Task 3 (OnboardingReviewPage import action) |
+| PAX-01 | 02-01-PLAN, 02-02-PLAN | 02-01 Task 2 (partial unique passageiro_titular_unique); 02-02 Task 2 (createClienteWithTitular transactional); 02-02 Task 3 (clientes-titular-autocreate.test.ts) |
+| PAX-02 | 02-03-PLAN, 02-05-PLAN | 02-03 Task 1 (createPassageiro service); 02-03 Task 2 (POST /clientes/:id/passageiros + integration tests); 02-05 Task 3 (PassageirosTab + PassageiroFormModal) |
+| PAX-03 | 02-03-PLAN | 02-03 Task 2 (GET /clientes/:id/passageiros estabelece contrato de listagem canônica consumida por emissões em Phase 4) |
+| SEC-04 | 02-04-PLAN, 02-06-PLAN, 02-07-PLAN | 02-04 Task 1 (submitOnboarding captura lgpd_aceite_em/ip/ua server-side); 02-04 Task 3 (onboarding-public-submit.test.ts anti-forgery + LGPD_REQUIRED); 02-06 Task 2 (LgpdCheckbox obrigatório); 02-07 Task 1 (phase2-smoke step 15 valida row LGPD não-null) |
+
+**Coverage assertion:** All 10 Phase 2 REQ-IDs are covered by at least one PLAN task with a verification command. None are deferred. None are simplified.
