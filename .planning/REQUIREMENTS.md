@@ -228,3 +228,23 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | Phase 5 | TRF-01..07, CLB-01..04, PROG-05, PROG-06 | 13 |
 | Phase 6 | DEM-01..05, LEM-01..05, PRT-01..09, SEC-03 | 20 |
 | **Total** |  | **69** |
+
+---
+
+## Plan References (Phase 1)
+
+Each Phase 1 requirement is addressed by one or more PLAN files. Plans live at `.planning/phases/01-foundation-auth-slice/`.
+
+| REQ-ID | Plan(s) | Specific Tasks |
+|--------|---------|----------------|
+| CORE-01 | 01-03-PLAN, 01-04-PLAN, 01-05-PLAN | 01-03 Task 2 (JWT with tenant_id, login route); 01-03 Task 3 (auth-login.test.ts); 01-04 Task 2 (LoginPage flow); 01-05 Task 3 (smoke proves JWT contains tenant_id) |
+| CORE-02 | 01-03-PLAN, 01-05-PLAN | 01-03 Task 2 (tenant middleware + tenantGuard); 01-03 Task 3 (cross-tenant-block.test.ts); 01-05 Task 3 (smoke step 10) |
+| CORE-03 | 01-01-PLAN, 01-03-PLAN | 01-01 Task 1 (init-db.sql + pgcrypto); 01-03 Task 1 (Prisma schema with UUID PK, TIMESTAMPTZ, audit + soft-delete columns); 01-03 Task 2 (BLOCKING migrate) |
+| UX-01   | 01-02-PLAN, 01-04-PLAN | 01-02 Task 2 (Huashu tokens extracted); 01-02 Task 3 (7 UI primitives); 01-04 Task 2 (LoginPage + ClientesPage consume @gestormilhas/ui) |
+| UX-02   | 01-02-PLAN, 01-04-PLAN | 01-02 Task 3 (AppShell drawer test for responsive); 01-04 Task 2 (responsive verified at 375px) |
+| SEC-01  | 01-03-PLAN | 01-03 Task 1 (Role enum admin/operador); 01-03 Task 2 (auth middleware + JWT with role); 01-03 Task 3 (auth-login + cross-tenant tests) |
+| SEC-02  | 01-03-PLAN | 01-03 Task 1 (logger with redact + encryption helpers); 01-03 Task 3 (log-redaction.test.ts + encryption.test.ts) |
+| SEC-05  | 01-03-PLAN, 01-05-PLAN | 01-03 Task 1 (AuditLog model append-only); 01-03 Task 2 (audit() helper, called on login/logout/refresh/cross-tenant); 01-05 Task 3 (smoke step 9 asserts audit rows) |
+
+**Coverage assertion:** All 8 Phase 1 REQ-IDs are covered by at least one PLAN task with a verification command. None are deferred. None are simplified.
+
