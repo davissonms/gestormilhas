@@ -86,7 +86,7 @@ Plans:
 - [x] 02-03-PLAN.md — Passageiros API (CRUD com regra 1-titular-por-cliente + proteção delete titular) — see [02-03-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-03-SUMMARY.md)
 - [x] 02-04-PLAN.md — Onboarding API (link + QR + estado-machine + público submit com LGPD capture server-side + importação idempotente por cpf_hash + rate-limit dedicado) — see [02-04-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-04-SUMMARY.md)
 - [x] 02-05-PLAN.md — Clientes UI (7 primitivos novos em @gestormilhas/ui + 4 páginas web /clientes/* com tabs Dados/Passageiros/Timeline) — see [02-05-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-05-SUMMARY.md)
-- [ ] 02-06-PLAN.md — Onboarding UI (PublicLayout + form público com LGPD + fila gestor + review/import/discard pages)
+- [x] 02-06-PLAN.md — Onboarding UI (PublicLayout + form público com LGPD + fila gestor + review/import/discard pages) — see [02-06-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-06-SUMMARY.md)
 - [ ] 02-07-PLAN.md — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade
 **UI hint:** yes
 
@@ -175,4 +175,4 @@ Plans:
 
 All 69 v1 requirements (CORE/CLI/PAX/PROG/LC/EMI/TRF/CLB/DEM/PRT/LEM/UX/SEC) mapped to exactly one phase. See `.planning/REQUIREMENTS.md` traceability table.
 
-*Last updated: 2026-06-12 — Phase 2 plan 02 complete (7 cliente endpoints + cascade soft-delete + typed historico contract; 134/134 tests green).*
+*Last updated: 2026-06-11 — Phase 2 plan 06 complete (PublicLayout + publicApiClient + 5 onboarding routes — public form + 3 gestor pages; 253/253 tests green; Phase 2: 6/7 plans).*

@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 02
-current_plan: 6
+current_plan: 7
 status: executing
-stopped_at: Plan 02-05 complete (7 UI primitives in @gestormilhas/ui + 4 clientes pages; 232/232 tests green)
-last_updated: "2026-06-11T20:10:00.000Z"
+stopped_at: Plan 02-06 complete (PublicLayout + publicApiClient + 5 onboarding routes + 17 new files; 253/253 tests green)
+last_updated: "2026-06-11T20:35:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 12
-  completed_plans: 10
-  percent: 83
+  completed_plans: 11
+  percent: 92
 ---
 
 # STATE — GestorMilhas
@@ -28,24 +28,24 @@ progress:
 ## Current Position
 
 Phase: 02 (clientes-passageiros-onboarding) — EXECUTING
-Plan: 6 of 7
-Next: Plan 02-06 — Onboarding UI (PublicLayout + form público com LGPD + fila gestor + review/import/discard pages).
+Plan: 7 of 7
+Next: Plan 02-07 — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade.
 
 - **Current phase:** 02
-- **Current plan:** 6
+- **Current plan:** 7
 - **Status:** Ready to execute
-- **Progress:** Phase 1/6 complete; Plans 02-01..02-05 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints + 7 UI primitives + 4 clientes pages; 232/232 tests green).
+- **Progress:** Phase 1/6 complete; Plans 02-01..02-06 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints + 8 UI primitives + 4 clientes pages + 5 onboarding routes; 253/253 tests green).
 
 ```
-[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 5/7 plans)
+[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 6/7 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 1/6 (Phase 1 ✓)
-- Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04)
-- Plans complete: 10 (01-01..01-05 Phase 1; 02-01..02-05 Phase 2)
-- Last activity: 2026-06-11 (plan 02-05 executed; 232/232 tests green; 7 UI primitives + 4 clientes pages shipped)
+- Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04 — onboarding UI fecha CLI-05 + CLI-06 + SEC-04 pelo lado web)
+- Plans complete: 11 (01-01..01-05 Phase 1; 02-01..02-06 Phase 2)
+- Last activity: 2026-06-11 (plan 02-06 executed; 253/253 tests green; PublicLayout + 5 onboarding routes shipped)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -59,6 +59,7 @@ Next: Plan 02-06 — Onboarding UI (PublicLayout + form público com LGPD + fila
 | 02    | 03   | ~25 min  | 2     | 8     | 2       |
 | 02    | 04   | ~30 min  | 3     | 17    | 3       |
 | 02    | 05   | ~40 min  | 3     | 28    | 3       |
+| 02    | 06   | ~50 min  | 3     | 21    | 3       |
 
 ## Accumulated Context
 
@@ -95,9 +96,9 @@ Next: Plan 02-06 — Onboarding UI (PublicLayout + form público com LGPD + fila
 
 ## Session Continuity
 
-- **Last session:** 2026-06-11T20:10:00.000Z
-- **Stopped at:** Plan 02-05 complete (7 UI primitives in @gestormilhas/ui + 4 clientes pages; 232/232 tests green; production build 402kB/123kB gzip)
-- **Next action:** Execute Plan 02-06 — Onboarding UI (PublicLayout + form público + fila gestor + review/import/discard).
+- **Last session:** 2026-06-11T20:35:00.000Z
+- **Stopped at:** Plan 02-06 complete (PublicLayout + publicApiClient + 5 onboarding routes — 1 public form + 1 success + 3 authenticated gestor pages; 253/253 tests green)
+- **Next action:** Execute Plan 02-07 — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade.
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
@@ -108,4 +109,4 @@ Next: Plan 02-06 — Onboarding UI (PublicLayout + form público com LGPD + fila
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-11 — plan 02-05 executed; 7 UI primitives + 4 clientes pages shipped; 232/232 tests green.*
+*Last updated: 2026-06-11 — plan 02-06 executed; PublicLayout + publicApiClient + 5 onboarding routes shipped; 253/253 tests green.*
