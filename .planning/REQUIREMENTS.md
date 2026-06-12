@@ -141,8 +141,90 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 
 ---
 
-## Traceability (preenchido pelo roadmapper)
+## Traceability
 
-| REQ-ID | Phase |
-|--------|-------|
-| (a preencher pelo gsd-roadmapper) | |
+Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 69/69.
+
+| REQ-ID | Phase | Status |
+|--------|-------|--------|
+| CORE-01 | Phase 1 | Pending |
+| CORE-02 | Phase 1 | Pending |
+| CORE-03 | Phase 1 | Pending |
+| CLI-01  | Phase 2 | Pending |
+| CLI-02  | Phase 2 | Pending |
+| CLI-03  | Phase 2 | Pending |
+| CLI-04  | Phase 2 | Pending |
+| CLI-05  | Phase 2 | Pending |
+| CLI-06  | Phase 2 | Pending |
+| PAX-01  | Phase 2 | Pending |
+| PAX-02  | Phase 2 | Pending |
+| PAX-03  | Phase 2 | Pending |
+| PROG-01 | Phase 3 | Pending |
+| PROG-02 | Phase 3 | Pending |
+| PROG-03 | Phase 3 | Pending |
+| PROG-04 | Phase 3 | Pending |
+| PROG-05 | Phase 5 | Pending |
+| PROG-06 | Phase 5 | Pending |
+| LC-01   | Phase 3 | Pending |
+| LC-02   | Phase 3 | Pending |
+| LC-03   | Phase 3 | Pending |
+| LC-04   | Phase 3 | Pending |
+| LC-05   | Phase 3 | Pending |
+| LC-06   | Phase 3 | Pending |
+| LC-07   | Phase 3 | Pending |
+| EMI-01  | Phase 4 | Pending |
+| EMI-02  | Phase 4 | Pending |
+| EMI-03  | Phase 4 | Pending |
+| EMI-04  | Phase 4 | Pending |
+| EMI-05  | Phase 4 | Pending |
+| EMI-06  | Phase 4 | Pending |
+| EMI-07  | Phase 4 | Pending |
+| TRF-01  | Phase 5 | Pending |
+| TRF-02  | Phase 5 | Pending |
+| TRF-03  | Phase 5 | Pending |
+| TRF-04  | Phase 5 | Pending |
+| TRF-05  | Phase 5 | Pending |
+| TRF-06  | Phase 5 | Pending |
+| TRF-07  | Phase 5 | Pending |
+| CLB-01  | Phase 5 | Pending |
+| CLB-02  | Phase 5 | Pending |
+| CLB-03  | Phase 5 | Pending |
+| CLB-04  | Phase 5 | Pending |
+| DEM-01  | Phase 6 | Pending |
+| DEM-02  | Phase 6 | Pending |
+| DEM-03  | Phase 6 | Pending |
+| DEM-04  | Phase 6 | Pending |
+| DEM-05  | Phase 6 | Pending |
+| PRT-01  | Phase 6 | Pending |
+| PRT-02  | Phase 6 | Pending |
+| PRT-03  | Phase 6 | Pending |
+| PRT-04  | Phase 6 | Pending |
+| PRT-05  | Phase 6 | Pending |
+| PRT-06  | Phase 6 | Pending |
+| PRT-07  | Phase 6 | Pending |
+| PRT-08  | Phase 6 | Pending |
+| PRT-09  | Phase 6 | Pending |
+| LEM-01  | Phase 6 | Pending |
+| LEM-02  | Phase 6 | Pending |
+| LEM-03  | Phase 6 | Pending |
+| LEM-04  | Phase 6 | Pending |
+| LEM-05  | Phase 6 | Pending |
+| UX-01   | Phase 1 | Pending |
+| UX-02   | Phase 1 | Pending |
+| SEC-01  | Phase 1 | Pending |
+| SEC-02  | Phase 1 | Pending |
+| SEC-03  | Phase 6 | Pending |
+| SEC-04  | Phase 2 | Pending |
+| SEC-05  | Phase 1 | Pending |
+
+### Coverage por Fase
+
+| Phase | REQs | Count |
+|-------|------|-------|
+| Phase 1 | CORE-01..03, UX-01, UX-02, SEC-01, SEC-02, SEC-05 | 8 |
+| Phase 2 | CLI-01..06, PAX-01..03, SEC-04 | 10 |
+| Phase 3 | PROG-01..04, LC-01..07 | 11 |
+| Phase 4 | EMI-01..07 | 7 |
+| Phase 5 | TRF-01..07, CLB-01..04, PROG-05, PROG-06 | 13 |
+| Phase 6 | DEM-01..05, LEM-01..05, PRT-01..09, SEC-03 | 20 |
+| **Total** |  | **69** |
