@@ -21,7 +21,9 @@ export const TENANT_SCOPED_MODELS = new Set([
   'User',
   'AuditLog',
   'RefreshToken',
-  'Phase1PiiSmoke',
+  'Cliente',
+  'Passageiro',
+  'FormularioOnboarding',
 ]);
 
 function injectTenantWhere(model: string, args: any): any {

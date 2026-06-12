@@ -24,6 +24,19 @@ enum TenantStatus {
   suspenso
 }
 
+enum ClienteStatus {
+  ativo
+  inativo
+  pausado
+}
+
+enum OnboardingStatus {
+  enviado
+  respondido
+  importado
+  descartado
+}
+
 model Tenant {
   id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   nome       String
@@ -41,7 +54,9 @@ model Tenant {
   users          User[]
   audit_logs     AuditLog[]
   refresh_tokens RefreshToken[]
-  pii_smokes     Phase1PiiSmoke[]
+  clientes       Cliente[]
+  passageiros    Passageiro[]
+  onboardings    FormularioOnboarding[]
 
   @@map("tenants")
 }
@@ -113,23 +128,91 @@ model RefreshToken {
   @@map("refresh_tokens")
 }
 
-// Phase 1 PII encryption smoke test target. Removed in Phase 2 when real
-// `clientes` / `passageiros` tables arrive and consume encryptPII().
-model Phase1PiiSmoke {
-  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  tenant_id           String   @db.Uuid
-  label               String
-  cpf_enc             Bytes?
-  passaporte_enc      Bytes?
-  data_nascimento_enc Bytes?
-  created_at          DateTime @default(now()) @db.Timestamptz
-  updated_at          DateTime @updatedAt @db.Timestamptz
-  created_by          String?  @db.Uuid
-  updated_by          String?  @db.Uuid
-  deleted_at          DateTime? @db.Timestamptz
-  deleted_by          String?  @db.Uuid
+// Phase 2 domain models — D-01..D-06.
+// NOTE: partial unique indexes (tenant_id, cpf_hash) WHERE deleted_at IS NULL
+// for Cliente, and (cliente_id) WHERE is_titular = true AND deleted_at IS NULL
+// for Passageiro, are declared ONLY in the raw SQL migration
+// `20260612000002_phase2_clientes_passageiros_onboarding/migration.sql`.
+// Do NOT add @@unique([tenant_id, cpf_hash]) here — full-row unique would
+// reject re-cadastro after soft-delete and disagree with the partial index.
+model Cliente {
+  id                    String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id             String        @db.Uuid
+  nome                  String        @db.VarChar(120)
+  sobrenome             String?       @db.VarChar(120)
+  cpf_enc               Bytes?
+  cpf_hash              Bytes?
+  data_nascimento_enc   Bytes?
+  email                 String?       @db.VarChar(160)
+  telefone              String?       @db.VarChar(30)
+  passaporte_numero_enc Bytes?
+  passaporte_validade   DateTime?     @db.Date
+  data_adesao           DateTime      @db.Date
+  data_renovacao        DateTime?     @db.Date
+  origem_indicacao      String?       @db.VarChar(160)
+  status                ClienteStatus @default(ativo)
+  observacoes           String?
+  created_at            DateTime      @default(now()) @db.Timestamptz
+  updated_at            DateTime      @updatedAt @db.Timestamptz
+  created_by            String?       @db.Uuid
+  updated_by            String?       @db.Uuid
+  deleted_at            DateTime?     @db.Timestamptz
+  deleted_by            String?       @db.Uuid
 
-  tenant Tenant @relation(fields: [tenant_id], references: [id])
+  tenant             Tenant                 @relation(fields: [tenant_id], references: [id])
+  passageiros        Passageiro[]
+  onboarding_origens FormularioOnboarding[]
 
-  @@map("phase1_pii_smoke")
+  @@index([tenant_id])
+  @@map("clientes")
+}
+
+model Passageiro {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id             String    @db.Uuid
+  cliente_id            String    @db.Uuid
+  nome                  String    @db.VarChar(120)
+  sobrenome             String?   @db.VarChar(120)
+  data_nascimento_enc   Bytes?
+  cpf_enc               Bytes?
+  cpf_hash              Bytes?
+  passaporte_numero_enc Bytes?
+  passaporte_validade   DateTime? @db.Date
+  parentesco            String?   @db.VarChar(40)
+  is_titular            Boolean   @default(false)
+  created_at            DateTime  @default(now()) @db.Timestamptz
+  updated_at            DateTime  @updatedAt @db.Timestamptz
+  created_by            String?   @db.Uuid
+  updated_by            String?   @db.Uuid
+  deleted_at            DateTime? @db.Timestamptz
+  deleted_by            String?   @db.Uuid
+
+  tenant  Tenant  @relation(fields: [tenant_id], references: [id])
+  cliente Cliente @relation(fields: [cliente_id], references: [id])
+
+  @@index([cliente_id])
+  @@index([tenant_id])
+  @@map("passageiros")
+}
+
+model FormularioOnboarding {
+  id                     String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id              String           @db.Uuid
+  token                  String           @unique @db.VarChar(64)
+  respostas              Json?            @default("{}")
+  status                 OnboardingStatus @default(enviado)
+  cliente_id             String?          @db.Uuid
+  lgpd_aceite_em         DateTime?        @db.Timestamptz
+  lgpd_aceite_ip         String?          @db.VarChar(45)
+  lgpd_aceite_user_agent String?          @db.VarChar(400)
+  created_at             DateTime         @default(now()) @db.Timestamptz
+  updated_at             DateTime         @updatedAt @db.Timestamptz
+  created_by             String?          @db.Uuid
+  updated_by             String?          @db.Uuid
+
+  tenant  Tenant   @relation(fields: [tenant_id], references: [id])
+  cliente Cliente? @relation(fields: [cliente_id], references: [id])
+
+  @@index([tenant_id, status])
+  @@map("formularios_onboarding")
 }
