@@ -58,7 +58,7 @@ Estes contratos são estabelecidos na Phase 1 e NÃO devem ser re-decididos nas 
   5. Toda tabela do schema inicial (`tenants`, `users`, `audit_logs`) tem `tenant_id`, UUID PK, `created_at/by`, `updated_at/by`, `deleted_at/by` e `TIMESTAMPTZ`.
 **Plans:** 5 plans
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo scaffold (pnpm workspaces, configs, Docker Compose, root scripts, README)
+- [x] 01-01-PLAN.md — Monorepo scaffold (pnpm workspaces, configs, Docker Compose, root scripts, README) — see [01-01-SUMMARY.md](./phases/01-foundation-auth-slice/01-01-SUMMARY.md)
 - [ ] 01-02-PLAN.md — Shared contracts (ApiResponse, Zod schemas) + Huashu Design system (tokens + 7 UI primitives)
 - [ ] 01-03-PLAN.md — API foundation: Prisma schema + tenant middleware + audit + PII encryption + auth routes + integration tests
 - [ ] 01-04-PLAN.md — Web app: /login + /clientes (empty) + /logout with RequireAuth, apiClient, AppShell
@@ -154,7 +154,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Auth Slice | 0/5 | Planned | - |
+| 1. Foundation + Auth Slice | 1/5 | In progress | - |
 | 2. Clientes + Passageiros + Onboarding | 0/? | Not started | - |
 | 3. Contas-Programa + Livro-Caixa | 0/? | Not started | - |
 | 4. Emissões | 0/? | Not started | - |
@@ -167,4 +167,4 @@ Plans:
 
 All 69 v1 requirements (CORE/CLI/PAX/PROG/LC/EMI/TRF/CLB/DEM/PRT/LEM/UX/SEC) mapped to exactly one phase. See `.planning/REQUIREMENTS.md` traceability table.
 
-*Last updated: 2026-06-11 — Phase 1 planning completed (5 plans + SKELETON).*
+*Last updated: 2026-06-12 — plan 01-01 (monorepo scaffold) executed.*
