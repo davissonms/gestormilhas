@@ -1,0 +1,148 @@
+# Requirements — GestorMilhas (v1)
+
+Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada REQ é específico, testável, centrado no usuário e atômico. v1 = Fase 1 MVP (M1..M10). v2 = Fase 2. Out of Scope = explicitamente fora.
+
+---
+
+## v1 Requirements (MVP)
+
+### Infra & Multi-tenancy
+
+- [ ] **CORE-01**: Gestor (admin do tenant) pode se autenticar e ver apenas dados do seu tenant — isolamento por `tenant_id` em todas as queries e middleware
+- [ ] **CORE-02**: Operador autenticado pode executar ações CRUD limitadas por role; tentativas cross-tenant são bloqueadas com 403 e log de auditoria
+- [ ] **CORE-03**: Toda entidade persistida tem `tenant_id`, UUID PK, `created_at/by`, `updated_at/by`, `deleted_at/by` (soft-delete); timestamps em `TIMESTAMPTZ` exibidos no fuso default `America/Sao_Paulo`
+
+### M1 — Clientes
+
+- [ ] **CLI-01**: Gestor pode criar um cliente com nome, sobrenome, CPF (único por tenant, com dígito verificador), data de nascimento, e-mail, telefone, passaporte (nº + validade), data de adesão, data de renovação, origem de indicação, status (ativo/inativo/pausado), observações
+- [ ] **CLI-02**: Sistema exibe idade do cliente calculada automaticamente a partir de `data_nascimento` (nunca armazenada)
+- [ ] **CLI-03**: Gestor pode editar e arquivar (soft-delete) um cliente
+- [ ] **CLI-04**: Gestor pode ver a timeline/histórico de um cliente agregando emissões, transferências, demandas concluídas, atualizações de saldo em ordem cronológica (PRD §6.8)
+- [ ] **CLI-05**: Gestor pode gerar link público de formulário de onboarding; o cliente acessa sem login, preenche dados pessoais + passaporte + passageiros + programas que possui; respostas ficam em fila de revisão
+- [ ] **CLI-06**: Gestor pode revisar respostas de onboarding e clicar "Importar" para criar/atualizar cliente + passageiros + contas_programa (nada entra sem revisão)
+
+### M2 — Passageiros
+
+- [ ] **PAX-01**: Ao criar um cliente, sistema cria automaticamente um passageiro `is_titular = true` espelhando os dados do cliente
+- [ ] **PAX-02**: Gestor pode adicionar passageiros adicionais ao cliente (frequentes/familiares) com nome, sobrenome, data de nascimento, CPF, passaporte, parentesco
+- [ ] **PAX-03**: Em qualquer fluxo de emissão, passageiros são selecionados a partir da lista do cliente (nunca redigitados)
+
+### M3 — Programas & Saldos
+
+- [ ] **PROG-01**: Gestor pode cadastrar uma conta de programa (Smiles, LATAM Pass, TudoAzul, Livelo, Esfera, etc.) para um cliente, com `tipo_programa` (aereo/banco/coalizao), número da conta, status
+- [ ] **PROG-02**: Sistema exibe saldo da conta sempre calculado a partir do livro-caixa (view `v_saldo_conta`); não é coluna editável
+- [ ] **PROG-03**: Gestor pode registrar conferência manual de saldo via `POST /contas/:id/atualizar-saldo`; se valor conferido divergir do calculado, sistema exige `ajuste_positivo/negativo` com descrição obrigatória (auditável)
+- [ ] **PROG-04**: Sistema renova lembrete `saldo_mensal` (+1 mês) a cada conferência registrada; dashboard destaca contas com `saldo_atualizado_em > 30 dias`
+- [ ] **PROG-05**: Gestor pode registrar lotes de pontos a expirar em uma conta (quantidade, `data_expiracao`); sistema cria lembretes D-60/D-30/D-7 automaticamente
+- [ ] **PROG-06**: Job diário marca expirações vencidas não utilizadas como `expirado` e cria `saida_expiracao` no livro-caixa
+
+### M4 — Livro-caixa de milhas
+
+- [ ] **LC-01**: Cada movimentação é registrada com `tipo` (entrada_transferencia, entrada_compra, entrada_compra_carrinho, entrada_clube, entrada_bonus, saida_emissao, saida_transferencia, saida_expiracao, ajuste_positivo, ajuste_negativo), quantidade, sinal (+/-), custo_total_brl, referência (tipo + id) e descrição
+- [ ] **LC-02**: Sistema calcula CPM por movimentação (`custo_total_brl / quantidade × 1000`) como coluna gerada
+- [ ] **LC-03**: Gestor pode lançar movimentação manual via `POST /contas/:id/movimentacoes` com validação de campos obrigatórios
+- [ ] **LC-04**: Gestor pode excluir (soft) uma movimentação com motivo obrigatório registrado em auditoria
+- [ ] **LC-05**: Sistema calcula CPM médio da conta (média ponderada das entradas; saídas não alteram CPM; entradas sem custo diluem CPM — comportamento desejado)
+- [ ] **LC-06**: Gestor pode ver extrato paginado da conta filtrável por tipo e período via `GET /contas/:id/extrato`
+- [ ] **LC-07**: Saldo é calculado por conta_programa individual — nunca consolidado entre programas (regra do Flávio)
+
+### M5 — Emissões (core)
+
+- [ ] **EMI-01**: Gestor pode registrar emissão com cliente, passageiros selecionados, forma_emissao (milhas/dinheiro), trechos (origem IATA, destino IATA, data_voo TZ, nº voo, cia, cabine, bagagem), localizador, cia_operadora, data_emissao, valor_cia_brl, observações
+- [ ] **EMI-02**: Para emissão com milhas, sistema toma snapshot do CPM da conta (`cpm_aplicado_brl`), calcula `custo_milhas_brl = (milhas_utilizadas/1000) × cpm_aplicado` e registra `saida_emissao` no livro-caixa em transação única
+- [ ] **EMI-03**: Sistema valida e bloqueia emissão quando `milhas_utilizadas + taxa_embarque_milhas > saldo`; admin pode forçar com `forcar: true` + log de auditoria
+- [ ] **EMI-04**: Sistema calcula `economia_brl` automaticamente conforme PRD §6.1 (com milhas: `valor_cia − (custo_milhas + custo_taxa)`; com dinheiro: `valor_cia − valor_pago`) e exibe na tela da emissão, no consolidado do cliente e no portal
+- [ ] **EMI-05**: Para cada trecho, sistema cria lembrete `checkin` em `data_voo − 48h` (regra do Flávio — margem de fuso); inclui cliente, passageiros, trecho, localizador, cia
+- [ ] **EMI-06**: Gestor pode cancelar emissão via `POST /emissoes/:id/cancelar`; sistema cria estorno (`ajuste_positivo` com referência à emissão e descrição "Estorno emissão {localizador}"), remove emissão do cálculo de economia, resolve lembretes de check-in pendentes
+- [ ] **EMI-07**: Sistema permite taxa de embarque em BRL e/ou milhas; quando em milhas, valoriza pelo CPM e inclui no custo total
+
+### M6 — Transferências
+
+- [ ] **TRF-01**: Gestor pode registrar transferência com conta_origem, conta_destino, data, pontos_enviados, paridade_origem, paridade_destino, bonus_pct
+- [ ] **TRF-02**: Sistema calcula `milhas_base = floor(pontos_enviados × paridade_destino / paridade_origem)`, `milhas_bonus = floor(milhas_base × bonus_pct / 100)`, `milhas_total = base + bonus` (PRD §6.3)
+- [ ] **TRF-03**: Gestor pode adicionar compra no carrinho (pontos extra comprados com `custo_compra_brl`) e custos adicionais (`custo_outros_brl`) à transferência
+- [ ] **TRF-04**: Na criação da transferência, sistema lança em transação: `saida_transferencia` na origem (sem custo) e `entrada_transferencia` no destino com `custo_total_brl = custo_da_operacao + custo_proporcional_origem` (carrega custo embutido fim-a-fim)
+- [ ] **TRF-05**: Sistema exibe CPM efetivo da operação (incluindo bônus previsto) na tela da transferência para o gestor avaliar se valeu a pena
+- [ ] **TRF-06**: Sistema cria lembrete `bonus_transferencia` em `data_prevista_bonus`; gestor confirma com `POST /transferencias/:id/confirmar-bonus` (lança `entrada_bonus` de `milhas_bonus` com custo 0)
+- [ ] **TRF-07**: Sistema impede `conta_origem == conta_destino`
+
+### M7 — Clube (básico)
+
+- [ ] **CLB-01**: Gestor pode cadastrar assinatura de clube em uma conta_programa com nome, milhas_mensais, periodicidade (mensal/anual), valor_brl, dia_credito (1-28), data_assinatura, data_renovacao, data_cancelamento_planejada, benefícios
+- [ ] **CLB-02**: Job diário às 06:00 lança `entrada_clube` em `dia_credito` para cada assinatura ativa, com `quantidade = milhas_mensais` e `custo_total_brl = valor_brl` (mensal) ou `valor_brl/12` (anual) — entra na média do CPM da conta
+- [ ] **CLB-03**: Sistema cria lembrete `cancelar_clube` em `data_cancelamento_planejada − 3 dias`
+- [ ] **CLB-04**: Gestor pode cancelar assinatura via `POST /clubes/:id/cancelar`; job para de creditar a partir do cancelamento
+
+### M8 — Demandas (simplificado)
+
+- [ ] **DEM-01**: Gestor pode criar demanda com tipo (lista extensível — tenant cria novos tipos), título, descrição, cliente (opcional), responsável, urgência (baixa/normal/alta), `data_conclusao_prevista`, `lembrete_ativo`
+- [ ] **DEM-02**: Sistema mantém seed inicial de tipos: cotacao_passagem, cotacao_hospedagem, cotacao_seguro, outras_cotacoes, atualizacao_saldo, transferencia_bonificada, milhas_a_expirar, consultoria_cartao, canva_call_alinhamento, marcar_call, call_alinhamento
+- [ ] **DEM-03**: Gestor pode mudar status da demanda: aberta → em_andamento → aguardando_cliente → concluida → arquivada
+- [ ] **DEM-04**: Sistema cria lembrete `demanda` em `data_conclusao_prevista` quando `lembrete_ativo = true`
+- [ ] **DEM-05**: Dashboard exibe fila de demandas filtrável por status, responsável, urgência, ordenada por prazo
+
+### M9 — Portal do cliente
+
+- [ ] **PRT-01**: Gestor pode gerar token de portal para um cliente (`POST /clientes/:id/portal-token`) — 64 chars aleatórios, revogável
+- [ ] **PRT-02**: Gestor pode revogar token via `DELETE /portal-tokens/:id`
+- [ ] **PRT-03**: Cliente acessa portal somente-leitura via `app.{dominio}/portal/{token}` sem login
+- [ ] **PRT-04**: Portal exibe Resumo: saldo consolidado por programa (sem misturar custo), economia acumulada no ano e total
+- [ ] **PRT-05**: Portal exibe Saldos: card por programa com saldo, última atualização, pontos a expirar
+- [ ] **PRT-06**: Portal exibe Extrato: livro-caixa filtrável por programa/período — exibição de custo/CPM configurável por tenant, default oculto
+- [ ] **PRT-07**: Portal exibe Emissões/Viagens: lista de emissões com trechos, datas, localizador e economia de cada emissão
+- [ ] **PRT-08**: Portal exibe Economia: gráfico mensal + total acumulado
+- [ ] **PRT-09**: Endpoints públicos do portal têm rate-limit por IP
+
+### M10 — Lembretes (motor básico)
+
+- [ ] **LEM-01**: Sistema mantém entidade polimórfica `lembretes` com tipo, entidade_tipo + entidade_id, cliente_id, disparar_em, canal (painel/email/whatsapp — só painel no MVP), status
+- [ ] **LEM-02**: Job `job_gerar_lembretes` diário materializa lembretes: saldo mensal, expirações (D-60/30/7), renovação contrato (D-30), aniversário, passaporte (D-180), bônus de transferência, clube a cancelar (D-3)
+- [ ] **LEM-03**: Job `job_disparar_lembretes` a cada 15 min marca `pendente → disparado` quando `disparar_em <= now()`
+- [ ] **LEM-04**: Dashboard do gestor exibe lembretes do dia, demandas abertas, próximos check-ins, pontos a expirar 30d, saldos desatualizados
+- [ ] **LEM-05**: Gestor pode resolver/ignorar lembrete via `PATCH /lembretes/:id/resolver`
+
+### UX & Branding
+
+- [ ] **UX-01**: Frontend usa o sistema visual [Huashu Design](https://github.com/alchaincyf/huashu-design) — tokens (cores, tipografia, espaçamento) e componentes consistentes em todas as páginas
+- [ ] **UX-02**: Interface é responsiva (web cobre mobile — PRD §1.3 exclui app nativo)
+
+### Segurança & LGPD
+
+- [ ] **SEC-01**: Roles implementam matriz da PRD §9.1 (admin / operador / cliente-portal)
+- [ ] **SEC-02**: CPF, passaporte e data_nascimento são mascarados em logs e criptografados at-rest
+- [ ] **SEC-03**: Senhas de programas de fidelidade NÃO são armazenadas em nenhum formato no MVP
+- [ ] **SEC-04**: Aceite LGPD no formulário de onboarding é registrado com timestamp + IP
+- [ ] **SEC-05**: `audit_logs` registra criação/edição/exclusão de movimentações, emissões e ajustes
+
+---
+
+## v2 Requirements (Fase 2 — PRD §2.2)
+
+- Viagens/Hotsite com link fixo e abas (Passageiros, Destino, Datas, Aéreo, Hospedagem, Outros transportes, Experiências, Suporte, Imigração, Seguro, Day-by-Day, Extras)
+- Cartões de crédito do cliente (emissor, bandeira, salas VIP, fast-pass, anuidade, gastos)
+- Status na companhia (cortesias Diamante, upgrades, lembretes com data-limite)
+- Gestão de acessos (status, flag 2FA, observações — sem senhas)
+- Demandas completas (Canva da call, métricas de fila)
+- Notificações por e-mail/WhatsApp (motor externo)
+- Relatório trimestral por cliente (PDF/HTML)
+- Anexos em emissões e viagens
+
+## Out of Scope (PRD §1.3 + §2.3)
+
+- Integração automática com programas de fidelidade — inviável por 2FA
+- Scraping de promoções / radar de mercado — módulo futuro PRD §14.4
+- Cofre criptografado de credenciais — Fase 3
+- Contrato pré-preenchido + assinatura eletrônica — Fase 3
+- Integração de dados de voo (lookup por cia+nº) — Fase 3
+- App mobile nativo — web responsivo cobre
+- Emissão automática de passagens
+- Pagamentos/split na plataforma
+- API pública / colaboração multi-gestor avançada — Fase 3
+
+---
+
+## Traceability (preenchido pelo roadmapper)
+
+| REQ-ID | Phase |
+|--------|-------|
+| (a preencher pelo gsd-roadmapper) | |
