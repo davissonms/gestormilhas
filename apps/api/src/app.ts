@@ -73,7 +73,11 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
       req.log.error({ err }, 'Missing tenant context — refusing request');
       return reply.code(500).send(fail('INTERNAL_ERROR', 'Tenant context missing'));
     }
-    if ((err as any).statusCode === 429) {
+    if (
+      (err as any).statusCode === 429 ||
+      (err as any).code === 'FST_ERR_RATE_LIMIT' ||
+      (err as any).message === 'Rate limit exceeded'
+    ) {
       return reply.code(429).send(fail('RATE_LIMITED', 'Too many requests'));
     }
     req.log.error({ err }, 'Unhandled error');

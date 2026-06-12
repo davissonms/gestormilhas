@@ -73,14 +73,18 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
       });
 
       if (!user || !user.ativo) {
-        await audit({
-          action: 'login_failed',
-          tenant_id: user?.tenant_id ?? '00000000-0000-0000-0000-000000000000',
-          user_id: user?.id ?? null,
-          ip,
-          user_agent,
-          payload: { email: email.toLowerCase(), reason: !user ? 'unknown_email' : 'inactive' },
-        });
+        // For unknown emails we have no tenant_id — skip the audit row (no
+        // table to attribute it to). For inactive users we DO have one.
+        if (user?.tenant_id) {
+          await audit({
+            action: 'login_failed',
+            tenant_id: user.tenant_id,
+            user_id: user.id,
+            ip,
+            user_agent,
+            payload: { email: email.toLowerCase(), reason: 'inactive' },
+          });
+        }
         return reply
           .code(401)
           .send(fail('AUTH_INVALID_CREDENTIALS', 'Invalid email or password'));
@@ -183,13 +187,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     try {
       verified = await verifyRefreshToken(cookie);
     } catch (err: any) {
-      await audit({
-        action: 'refresh_failed',
-        tenant_id: '00000000-0000-0000-0000-000000000000',
-        ip: req.ip,
-        user_agent: String(req.headers['user-agent'] ?? ''),
-        payload: { reason: String(err?.message ?? err) },
-      });
+      // No tenant context yet — log only, do not attempt audit row.
       return reply.code(401).send(fail('AUTH_TOKEN_INVALID', 'Refresh token invalid'));
     }
 

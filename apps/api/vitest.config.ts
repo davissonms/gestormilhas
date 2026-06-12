@@ -13,6 +13,7 @@ export default defineConfig({
       },
     },
     globalSetup: './test/setup.ts',
+    setupFiles: ['./test/env-bootstrap.ts'],
     include: ['test/**/*.test.ts'],
   },
 });
