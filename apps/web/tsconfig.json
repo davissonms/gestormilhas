@@ -1,9 +1,17 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "jsx": "react-jsx",
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "@/*": ["src/*"],
+      "@gestormilhas/shared": ["../../packages/shared/src/index.ts"],
+      "@gestormilhas/shared/*": ["../../packages/shared/src/*"],
+      "@gestormilhas/ui": ["../../packages/ui/src/index.ts"],
+      "@gestormilhas/ui/*": ["../../packages/ui/src/*"]
+    }
   },
-  "include": ["src/**/*", "tailwind.config.ts"],
+  "include": ["src/**/*", "tailwind.config.ts", "vite.config.ts", "vitest.config.ts"],
   "exclude": ["node_modules", "dist", ".next"]
 }
