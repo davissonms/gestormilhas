@@ -3,6 +3,8 @@ import { healthRoutes } from './health.js';
 import { authRoutes } from './auth.js';
 import { clientesRoutes } from './clientes.js';
 import { passageirosRoutes } from './passageiros.js';
+import { onboardingRoutes } from './onboarding.js';
+import { publicOnboardingRoutes } from './public-onboarding.js';
 
 export async function registerRoutes(app: FastifyInstance): Promise<void> {
   await app.register(
@@ -11,6 +13,8 @@ export async function registerRoutes(app: FastifyInstance): Promise<void> {
       await authRoutes(api);
       await clientesRoutes(api);
       await passageirosRoutes(api);
+      await onboardingRoutes(api);
+      await publicOnboardingRoutes(api);
     },
     { prefix: '/api/v1' },
   );
