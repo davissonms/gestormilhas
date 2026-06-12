@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 02
-current_plan: 4
+current_plan: 5
 status: executing
-stopped_at: "Plan 02-03 complete — 4 passageiro endpoints shipped + 34 new tests green"
-last_updated: "2026-06-12T16:00:00.000Z"
+stopped_at: Plan 02-04 complete (6 onboarding endpoints — 4 auth + 2 public; LGPD server-side capture; rate-limit 10/min/IP; M-4/M-5/M-6 verified)
+last_updated: "2026-06-12T22:50:04.766Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 12
-  completed_plans: 8
-  percent: 67
+  completed_plans: 9
+  percent: 75
 ---
 
 # STATE — GestorMilhas
@@ -28,24 +28,24 @@ progress:
 ## Current Position
 
 Phase: 02 (clientes-passageiros-onboarding) — EXECUTING
-Plan: 4 of 7
-Next: Plan 02-04 — Onboarding público (formulário token-based + LGPD + fila de revisão + importar).
+Plan: 6 of 7
+Next: Plan 02-05 — Web UI (Clientes/Passageiros/Onboarding consumindo a API).
 
 - **Current phase:** 02
-- **Current plan:** 4
-- **Status:** Executing Phase 02 (3/7 plans complete)
-- **Progress:** Phase 1/6 complete; Plans 02-01..02-03 shipped (schema foundation + 7 cliente endpoints + 4 passageiro endpoints; titular uniqueness enforced at 3 layers; 168/168 tests green).
+- **Current plan:** 5
+- **Status:** Ready to execute
+- **Progress:** Phase 1/6 complete; Plans 02-01..02-04 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints; LGPD server-side capture; M-4/M-5/M-6 verified; 195/195 tests green).
 
 ```
-[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 3/7 plans)
+[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 4/7 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 1/6 (Phase 1 ✓)
-- Requirements complete: 16/69 (Phase 1 + CLI-01..04, PAX-01..03, SEC-04)
-- Plans complete: 8 (01-01..01-05 Phase 1; 02-01 schema foundation; 02-02 clientes API; 02-03 passageiros API)
-- Last activity: 2026-06-12 (plan 02-03 executed; 168/168 tests green; 4 passageiro endpoints shipped)
+- Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04)
+- Plans complete: 9 (01-01..01-05 Phase 1; 02-01..02-04 Phase 2)
+- Last activity: 2026-06-11 (plan 02-04 executed; 195/195 tests green; 6 onboarding endpoints shipped; M-4/M-5/M-6 verified)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -57,6 +57,7 @@ Next: Plan 02-04 — Onboarding público (formulário token-based + LGPD + fila 
 | 02    | 01   | ~30 min  | 3     | 25    | 3       |
 | 02    | 02   | ~30 min  | 3     | 18    | 3       |
 | 02    | 03   | ~25 min  | 2     | 8     | 2       |
+| 02    | 04   | ~30 min  | 3     | 17    | 3       |
 
 ## Accumulated Context
 
@@ -93,9 +94,9 @@ Next: Plan 02-04 — Onboarding público (formulário token-based + LGPD + fila 
 
 ## Session Continuity
 
-- **Last session:** 2026-06-12T15:00:00.000Z
-- **Stopped at:** Plan 02-02 complete (7 cliente endpoints + cascade soft-delete + typed historico contract)
-- **Next action:** Execute Plan 02-03 — Passageiros API (CRUD with 1-titular-per-cliente guard).
+- **Last session:** 2026-06-11T00:00:00.000Z
+- **Stopped at:** Plan 02-04 complete (6 onboarding endpoints — 4 auth + 2 public; LGPD server-side capture; rate-limit 10/min/IP; M-4/M-5/M-6 verified)
+- **Next action:** Execute Plan 02-05 — Web UI (Clientes/Passageiros/Onboarding páginas).
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
@@ -106,4 +107,4 @@ Next: Plan 02-04 — Onboarding público (formulário token-based + LGPD + fila 
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-12 — plan 02-02 executed; 7 cliente endpoints shipped; 134/134 tests green.*
+*Last updated: 2026-06-11 — plan 02-04 executed; 6 onboarding endpoints shipped; 195/195 tests green; M-4/M-5/M-6 verified.*
