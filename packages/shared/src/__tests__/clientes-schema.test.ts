@@ -32,7 +32,7 @@ describe('createClienteSchema', () => {
     if (!res.success) {
       const cpfIssue = res.error.issues.find((i) => i.path[0] === 'cpf');
       expect(cpfIssue).toBeDefined();
-      expect((cpfIssue?.params as any)?.code).toBe('INVALID_CPF');
+      expect(((cpfIssue as any)?.params)?.code).toBe('INVALID_CPF');
     }
   });
 
@@ -42,7 +42,7 @@ describe('createClienteSchema', () => {
     expect(res.success).toBe(false);
     if (!res.success) {
       const issue = res.error.issues.find((i) => i.path[0] === 'data_nascimento');
-      expect((issue?.params as any)?.code).toBe('FUTURE_BIRTHDATE');
+      expect(((issue as any)?.params)?.code).toBe('FUTURE_BIRTHDATE');
     }
   });
 
@@ -55,7 +55,7 @@ describe('createClienteSchema', () => {
     expect(res.success).toBe(false);
     if (!res.success) {
       const issue = res.error.issues.find((i) => i.path[0] === 'data_renovacao');
-      expect((issue?.params as any)?.code).toBe('RENOVATION_BEFORE_ADHESION');
+      expect(((issue as any)?.params)?.code).toBe('RENOVATION_BEFORE_ADHESION');
     }
   });
 
