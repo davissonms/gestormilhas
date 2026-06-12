@@ -179,3 +179,90 @@ export const apiClient = {
 export function _resetRefreshSingletonForTests(): void {
   refreshInFlight = null;
 }
+
+/* -------------------------------------------------------------------------- *
+ * publicApiClient — variant for the un-authenticated public surface
+ * (e.g. /public/onboarding/:token in Plan 02-04 + 02-06).
+ *
+ * Differences from apiClient:
+ * - `credentials: 'omit'` (NEVER sends the gestor refresh cookie — T-02-32).
+ * - No Authorization header.
+ * - No refresh-singleton / 401 retry (public endpoints are unauthenticated).
+ * - Same ApiResponse<T> envelope + ApiError surface for consistent error UX.
+ * -------------------------------------------------------------------------- */
+
+interface PublicRequestOptions {
+  signal?: AbortSignal;
+  headers?: Record<string, string>;
+}
+
+async function publicRawRequest<T>(
+  method: HttpMethod,
+  path: string,
+  body: unknown,
+  opts: PublicRequestOptions = {},
+): Promise<T> {
+  const url = buildUrl(path);
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    ...(opts.headers ?? {}),
+  };
+
+  const init: RequestInit = {
+    method,
+    credentials: 'omit', // explicit — NEVER send cookies on public surface
+    headers,
+    signal: opts.signal,
+  };
+  if (body !== undefined && body !== null) {
+    headers['Content-Type'] = 'application/json';
+    init.body = JSON.stringify(body);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(url, init);
+  } catch (err) {
+    throw new ApiError(
+      err instanceof Error ? err.message : 'Network error',
+      'NETWORK_ERROR',
+      0,
+    );
+  }
+
+  let parsed: ApiResponse<T> | null = null;
+  try {
+    parsed = (await response.json()) as ApiResponse<T>;
+  } catch {
+    throw new ApiError(
+      response.statusText || 'Unexpected non-JSON response',
+      'INTERNAL_ERROR',
+      response.status,
+    );
+  }
+
+  if (!parsed || typeof parsed !== 'object' || !('success' in parsed)) {
+    throw new ApiError('Malformed API response envelope', 'INTERNAL_ERROR', response.status);
+  }
+
+  if (!response.ok || !parsed.success) {
+    const first = parsed.errors?.[0];
+    throw new ApiError(
+      first?.message ?? parsed.message ?? response.statusText ?? 'Request failed',
+      first?.code ?? 'INTERNAL_ERROR',
+      response.status,
+      parsed.errors ?? undefined,
+    );
+  }
+
+  return parsed.data as T;
+}
+
+export const publicApiClient = {
+  get<T>(path: string, opts?: PublicRequestOptions): Promise<T> {
+    return publicRawRequest<T>('GET', path, undefined, opts);
+  },
+  post<T, B = unknown>(path: string, body?: B, opts?: PublicRequestOptions): Promise<T> {
+    return publicRawRequest<T>('POST', path, body ?? {}, opts);
+  },
+};

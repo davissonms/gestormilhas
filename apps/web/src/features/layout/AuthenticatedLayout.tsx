@@ -8,7 +8,11 @@ interface SidebarItem {
   href: string;
 }
 
-const SIDEBAR_ITEMS: SidebarItem[] = [{ label: 'Clientes', href: '/clientes' }];
+const SIDEBAR_ITEMS: SidebarItem[] = [
+  { label: 'Clientes', href: '/clientes' },
+  { label: 'Onboarding', href: '/onboarding' },
+  { label: 'Gerar link', href: '/onboarding/links' },
+];
 
 function SidebarNav({ items }: { items: SidebarItem[] }) {
   return (
