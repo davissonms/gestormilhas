@@ -19,8 +19,6 @@ import {
   updatePassageiro,
   deletePassageiro,
 } from '../../src/services/passageiros.js';
-import { ServiceError } from '../../src/lib/service-error.js';
-
 beforeEach(async () => {
   await resetDb();
 });

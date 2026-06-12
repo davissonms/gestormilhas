@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { healthRoutes } from './health.js';
 import { authRoutes } from './auth.js';
 import { clientesRoutes } from './clientes.js';
+import { passageirosRoutes } from './passageiros.js';
 
 export async function registerRoutes(app: FastifyInstance): Promise<void> {
   await app.register(
@@ -9,6 +10,7 @@ export async function registerRoutes(app: FastifyInstance): Promise<void> {
       await healthRoutes(api);
       await authRoutes(api);
       await clientesRoutes(api);
+      await passageirosRoutes(api);
     },
     { prefix: '/api/v1' },
   );
