@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+.turbo/
+
+# Test / coverage
+coverage/
+*.lcov
+
+# Environment files (commit .env.example only)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Prisma local dev DBs
+prisma/migrations/dev.db-*
+
+# Huashu Design reference clone (kept out of repo per D-21)
+packages/ui/huashu-source/
+
+# TypeScript build info
+*.tsbuildinfo
