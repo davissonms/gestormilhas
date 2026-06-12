@@ -24,6 +24,7 @@ const TEST_DB_URL =
 const TEST_JWT_ACCESS = 'test-access-secret-32-bytes-minimum-fake-fake-fake';
 const TEST_JWT_REFRESH = 'test-refresh-secret-32-bytes-minimum-fake-fake-fake';
 const TEST_PII_KEY = Buffer.alloc(32, 0xab).toString('base64');
+const TEST_CPF_HASH_KEY = Buffer.alloc(32, 0xcd).toString('base64');
 
 export default async function (): Promise<() => Promise<void>> {
   process.env.NODE_ENV = 'test';
@@ -34,6 +35,7 @@ export default async function (): Promise<() => Promise<void>> {
   process.env.JWT_ACCESS_TTL = '15m';
   process.env.JWT_REFRESH_TTL = '7d';
   process.env.PII_ENCRYPTION_KEY = TEST_PII_KEY;
+  process.env.CPF_HASH_KEY = TEST_CPF_HASH_KEY;
   process.env.WEB_ORIGIN = 'http://localhost:3000';
   process.env.API_PORT = '0';
 

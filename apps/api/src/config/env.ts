@@ -29,6 +29,25 @@ const envSchema = z.object({
       { message: 'PII_ENCRYPTION_KEY must be base64-encoded 32 bytes' },
     ),
 
+  // base64-encoded 32 bytes — HMAC key for cpf_hash (D-04). MUST be distinct
+  // from PII_ENCRYPTION_KEY so rotation of one does not force rebuild of the
+  // other (separation of concerns: encryption key rotation vs hash recomputation).
+  CPF_HASH_KEY: z
+    .string()
+    .refine(
+      (v) => {
+        try {
+          return Buffer.from(v, 'base64').length === 32;
+        } catch {
+          return false;
+        }
+      },
+      {
+        message:
+          'CPF_HASH_KEY must be base64-encoded 32 bytes (distinct from PII_ENCRYPTION_KEY)',
+      },
+    ),
+
   WEB_ORIGIN: z.string().url().default('http://localhost:3000'),
 });
 

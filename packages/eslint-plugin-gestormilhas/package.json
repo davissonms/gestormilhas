@@ -1,0 +1,15 @@
+{
+  "name": "@gestormilhas/eslint-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/no-prisma-raw.test.js"
+  },
+  "peerDependencies": {
+    "eslint": ">=8"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

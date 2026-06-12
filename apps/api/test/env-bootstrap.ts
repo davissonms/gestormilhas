@@ -12,5 +12,6 @@ process.env.JWT_REFRESH_SECRET = 'test-refresh-secret-32-bytes-minimum-fake-fake
 process.env.JWT_ACCESS_TTL = '15m';
 process.env.JWT_REFRESH_TTL = '7d';
 process.env.PII_ENCRYPTION_KEY = Buffer.alloc(32, 0xab).toString('base64');
+process.env.CPF_HASH_KEY = Buffer.alloc(32, 0xcd).toString('base64');
 process.env.WEB_ORIGIN = 'http://localhost:3000';
 process.env.API_PORT = '3099';

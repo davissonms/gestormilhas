@@ -74,6 +74,8 @@ jobs:
       JWT_REFRESH_TTL: 7d
       # base64('hello-' x ~6 == 32 bytes). Test-only key, never reused in prod.
       PII_ENCRYPTION_KEY: aGVsbG8taGVsbG8taGVsbG8taGVsbG8taGVsbG8taGVsbG8=
+      # CPF hash HMAC key — 32 bytes base64. Distinct from PII_ENCRYPTION_KEY. Test-only.
+      CPF_HASH_KEY: zc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc0=
       WEB_ORIGIN: http://localhost:3000
       API_PORT: '3001'
       NODE_ENV: test

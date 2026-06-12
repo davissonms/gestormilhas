@@ -12,13 +12,14 @@
     "./error-codes": "./src/error-codes.ts",
     "./schemas/auth": "./src/schemas/auth.ts",
     "./schemas/pagination": "./src/schemas/pagination.ts",
-    "./types/jwt-payload": "./src/types/jwt-payload.ts"
+    "./types/jwt-payload": "./src/types/jwt-payload.ts",
+    "./cpf": "./src/cpf.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json --noEmit",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "lint": "eslint src --ext .ts"
+    "lint": "eslint \"src/**/*.ts\""
   },
   "dependencies": {
     "zod": "^3.23.0"
