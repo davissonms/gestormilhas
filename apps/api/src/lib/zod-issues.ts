@@ -13,11 +13,7 @@ export function zodIssuesToApiErrors(err: z.ZodError): ApiError[] {
       ((issue as any).params?.code as string | undefined) ?? 'VALIDATION_ERROR';
     const field = issue.path.length > 0 ? issue.path.join('.') : undefined;
     // Special case: LGPD acceptance failures should surface as LGPD_REQUIRED.
-    if (
-      code === 'VALIDATION_ERROR' &&
-      issue.path[0] === 'aceite_lgpd' &&
-      issue.path[1] === 'aceito'
-    ) {
+    if (code === 'VALIDATION_ERROR' && issue.path[0] === 'aceite_lgpd') {
       code = 'LGPD_REQUIRED';
     }
     const apiErr: ApiError = field

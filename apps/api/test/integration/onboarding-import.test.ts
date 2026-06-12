@@ -124,7 +124,7 @@ describe('POST /onboarding/:id/importar', () => {
       where: { tenant_id: tenantId, action: 'onboarding_imported' },
     });
     expect(audits).toHaveLength(1);
-    expect((audits[0].payload as any).programas_declarados_count).toBe(2);
+    expect((audits[0]!.payload as any).programas_declarados_count).toBe(2);
   });
 
   it('re-import same form → 409 INVALID_STATE_TRANSITION (state-machine idempotency)', async () => {
@@ -204,7 +204,7 @@ describe('POST /onboarding/:id/importar', () => {
       where: { tenant_id: tenantId, deleted_at: null },
     });
     expect(actives).toHaveLength(1);
-    expect(actives[0].id).toBe(data.cliente_id);
+    expect(actives[0]!.id).toBe(data.cliente_id);
   });
 
   it('idempotency across two distinct forms for same CPF: second form import reuses cliente', async () => {
