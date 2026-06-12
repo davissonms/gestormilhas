@@ -13,3 +13,22 @@ export {
   type ToastVariant,
   type ToastItem,
 } from './components/Toast.js';
+export { Badge, type BadgeProps, type BadgeVariant } from './components/Badge.js';
+export { Tabs, type TabsProps, type TabDef } from './components/Tabs.js';
+export { Modal, type ModalProps } from './components/Modal.js';
+export {
+  MaskedInput,
+  applyMask,
+  applyCpfMask,
+  applyTelefoneMask,
+  type MaskedInputProps,
+  type MaskKind,
+} from './components/MaskedInput.js';
+export { DatePicker, type DatePickerProps } from './components/DatePicker.js';
+export { Form, FormField, type FormProps, type FormFieldProps } from './components/Form.js';
+export {
+  DataTable,
+  type DataTableProps,
+  type DataTableColumn,
+  type DataTablePagination,
+} from './components/DataTable.js';
