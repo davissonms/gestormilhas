@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 02 (not yet started)
-current_plan: 1 (to be planned)
-status: completed
-stopped_at: Phase 2 context gathered
-last_updated: "2026-06-12T04:34:19.967Z"
+current_phase: 02
+current_plan: 2
+status: executing
+stopped_at: "Plan 02-01 complete — schema + cpf_hash + ESLint rule shipped"
+last_updated: "2026-06-12T14:30:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 1
-  total_plans: 5
-  completed_plans: 5
-  percent: 100
+  total_plans: 12
+  completed_plans: 6
+  percent: 50
 ---
 
 # STATE — GestorMilhas
@@ -20,32 +20,32 @@ progress:
 ## Project Reference
 
 - **Core value:** Saldo de milhas rastreável + economia comprovada por emissão (livro-caixa como fonte de verdade).
-- **Current focus:** Phase 01 — foundation-auth-slice
+- **Current focus:** Phase 02 — clientes-passageiros-onboarding
 - **Mode:** mvp (vertical slices end-to-end)
 - **Granularity:** standard
 - **Source of truth:** [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) v1.0
 
 ## Current Position
 
-Phase: 01 (foundation-auth-slice) — **COMPLETE** ✓
-Plan: 5/5 (walking skeleton smoke proven green; see `01-WALKING-SKELETON-PROOF.md`)
-Next: Phase 02 (clientes-passageiros-onboarding) — awaiting kickoff.
+Phase: 02 (clientes-passageiros-onboarding) — EXECUTING
+Plan: 2 of 7
+Next: Plan 02-02 — Clientes API (7 endpoints: list/create/get/patch/archive/restore/historico).
 
-- **Current phase:** 02 (not yet started)
-- **Current plan:** 1 (to be planned)
-- **Status:** Phase 01 complete; Phase 02 not started
-- **Progress:** Phase 1/6 complete; all 5 Phase 1 plans done; smoke exit code 0.
+- **Current phase:** 02
+- **Current plan:** 2
+- **Status:** Executing Phase 02 (1/7 plans complete)
+- **Progress:** Phase 1/6 complete; Plan 02-01 shipped (Cliente/Passageiro/FormularioOnboarding schema + cpf_hash + ESLint rule + bypass route removed; 81/81 tests green).
 
 ```
-[x][ ][ ][ ][ ][ ]   1/6 phases (Phase 1 ✓ walking skeleton green)
+[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 1/7 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 1/6 (Phase 1 ✓)
-- Requirements complete: 8/69 (CORE-01, CORE-02, CORE-03, UX-01, UX-02, SEC-01, SEC-02, SEC-05 — all 8 Phase 1 REQ-IDs)
-- Plans complete: 5 (01-01 monorepo scaffold; 01-02 shared contracts + Huashu UI; 01-03 API foundation + auth slice; 01-04 web /login + /clientes + RequireAuth; 01-05 CI + seeds + walking-skeleton smoke proof)
-- Last activity: 2026-06-12 (plan 01-05 executed; walking-skeleton smoke exits 0)
+- Requirements complete: 10/69 (Phase 1 + CLI-01, SEC-04 from 02-01)
+- Plans complete: 6 (01-01..01-05 Phase 1; 02-01 schema foundation)
+- Last activity: 2026-06-12 (plan 02-01 executed; 81/81 tests green; migration applied to dev+test DBs)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -54,6 +54,7 @@ Next: Phase 02 (clientes-passageiros-onboarding) — awaiting kickoff.
 | 01    | 03   | ~22 min  | 3     | 34    | 4       |
 | 01    | 04   | ~12 min  | 2     | 19    | 2       |
 | 01    | 05   | ~18 min  | 3     | 6     | 4       |
+| 02    | 01   | ~30 min  | 3     | 25    | 3       |
 
 ## Accumulated Context
 
@@ -90,9 +91,9 @@ Next: Phase 02 (clientes-passageiros-onboarding) — awaiting kickoff.
 
 ## Session Continuity
 
-- **Last session:** 2026-06-12T04:34:19.962Z
-- **Stopped at:** Phase 2 context gathered
-- **Next action:** Plan Phase 2 (Clientes + Passageiros + Onboarding) — `/gsd-execute-phase 02`.
+- **Last session:** 2026-06-12T14:30:00.000Z
+- **Stopped at:** Plan 02-01 complete (schema + cpf_hash + ESLint rule shipped)
+- **Next action:** Execute Plan 02-02 — Clientes API (7 endpoints).
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
@@ -103,4 +104,4 @@ Next: Phase 02 (clientes-passageiros-onboarding) — awaiting kickoff.
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-12 — plan 01-05 executed; Phase 1 complete.*
+*Last updated: 2026-06-12 — plan 02-01 executed; Phase 2 schema foundation shipped.*

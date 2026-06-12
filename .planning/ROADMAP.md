@@ -81,7 +81,7 @@ Plans:
   5. Gestor gera um link público de onboarding; um cliente acessa sem login, preenche dados + passageiros + programas, aceita LGPD (com timestamp + IP gravados); gestor revisa a resposta na fila e clica "Importar" para criar/atualizar o cadastro.
 **Plans:** 7 plans
 Plans:
-- [ ] 02-01-PLAN.md — Schema (Cliente/Passageiro/FormularioOnboarding) + Phase1PiiSmoke cleanup + cpfHash + shared CPF util + ESLint custom rule (F-2 closure)
+- [x] 02-01-PLAN.md — Schema (Cliente/Passageiro/FormularioOnboarding) + Phase1PiiSmoke cleanup + cpfHash + shared CPF util + ESLint custom rule (F-2 closure) — see [02-01-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-01-SUMMARY.md)
 - [ ] 02-02-PLAN.md — Clientes API (7 endpoints: list/create/get/patch/archive/restore/historico) + auto-criação passageiro titular + idade derivada + soft-delete cascade
 - [ ] 02-03-PLAN.md — Passageiros API (CRUD com regra 1-titular-por-cliente + proteção delete titular)
 - [ ] 02-04-PLAN.md — Onboarding API (link + QR + estado-machine + público submit com LGPD capture server-side + importação idempotente por cpf_hash + rate-limit dedicado)
@@ -163,7 +163,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Auth Slice | 5/5 | ✓ Complete | 2026-06-12 |
-| 2. Clientes + Passageiros + Onboarding | 0/? | Not started | - |
+| 2. Clientes + Passageiros + Onboarding | 1/7 | Executing | - |
 | 3. Contas-Programa + Livro-Caixa | 0/? | Not started | - |
 | 4. Emissões | 0/? | Not started | - |
 | 5. Transferências + Clube + Expirações + Jobs | 0/? | Not started | - |
@@ -175,4 +175,4 @@ Plans:
 
 All 69 v1 requirements (CORE/CLI/PAX/PROG/LC/EMI/TRF/CLB/DEM/PRT/LEM/UX/SEC) mapped to exactly one phase. See `.planning/REQUIREMENTS.md` traceability table.
 
-*Last updated: 2026-06-12 — Phase 1 complete (walking-skeleton smoke exit 0, PROOF.md recorded).*
+*Last updated: 2026-06-12 — Phase 2 plan 01 complete (schema + cpf_hash + ESLint rule + bypass route removed; 81/81 tests green).*
