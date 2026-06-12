@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+# Cancel superseded runs on the same branch to save minutes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────
+  # Job 1 — lint + typecheck across the whole monorepo
+  # ─────────────────────────────────────────────────────────────────────
+  lint-type:
+    name: Lint + Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @gestormilhas/api exec prisma generate
+
+      - name: Typecheck (all workspaces)
+        run: pnpm -r typecheck
+
+      - name: Lint (all workspaces)
+        run: pnpm -r lint
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Job 2 — API integration tests against a real Postgres 16 service
+  # ─────────────────────────────────────────────────────────────────────
+  api-test:
+    name: API Tests (Postgres 16)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: gestor
+          POSTGRES_PASSWORD: gestor_dev
+          POSTGRES_DB: gestormilhas_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gestor -d gestormilhas_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      # In CI the host-side Postgres is on 5432 (no port-remap conflict).
+      DATABASE_URL: postgresql://gestor:gestor_dev@localhost:5432/gestormilhas_test
+      TEST_DATABASE_URL: postgresql://gestor:gestor_dev@localhost:5432/gestormilhas_test
+      JWT_ACCESS_SECRET: ci-access-secret-min-32-bytes-long-ok
+      JWT_REFRESH_SECRET: ci-refresh-secret-min-32-bytes-long-ok
+      JWT_ACCESS_TTL: 15m
+      JWT_REFRESH_TTL: 7d
+      # base64('hello-' x ~6 == 32 bytes). Test-only key, never reused in prod.
+      PII_ENCRYPTION_KEY: aGVsbG8taGVsbG8taGVsbG8taGVsbG8taGVsbG8taGVsbG8=
+      WEB_ORIGIN: http://localhost:3000
+      API_PORT: '3001'
+      NODE_ENV: test
+      LOG_LEVEL: warn
+      CI: 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install psql client (for extension bootstrap)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+
+      - name: Enable pgcrypto + uuid-ossp extensions
+        run: |
+          psql "$DATABASE_URL" -c "CREATE EXTENSION IF NOT EXISTS pgcrypto;"
+          psql "$DATABASE_URL" -c "CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\";"
+
+      - name: Generate Prisma client
+        run: pnpm --filter @gestormilhas/api exec prisma generate
+
+      - name: Apply migrations
+        run: pnpm --filter @gestormilhas/api exec prisma migrate deploy
+
+      - name: Run API integration tests
+        run: pnpm --filter @gestormilhas/api test
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Job 3 — Shared + UI + Web tests + production build
+  # ─────────────────────────────────────────────────────────────────────
+  web-test:
+    name: Web + UI Tests + Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Shared package typecheck
+        run: pnpm --filter @gestormilhas/shared typecheck
+
+      - name: UI package tests
+        run: pnpm --filter @gestormilhas/ui test
+
+      - name: Web app tests
+        run: pnpm --filter @gestormilhas/web test
+
+      - name: Web app production build
+        run: pnpm --filter @gestormilhas/web build
