@@ -8,9 +8,9 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 
 ### Infra & Multi-tenancy
 
-- [ ] **CORE-01**: Gestor (admin do tenant) pode se autenticar e ver apenas dados do seu tenant — isolamento por `tenant_id` em todas as queries e middleware
-- [ ] **CORE-02**: Operador autenticado pode executar ações CRUD limitadas por role; tentativas cross-tenant são bloqueadas com 403 e log de auditoria
-- [ ] **CORE-03**: Toda entidade persistida tem `tenant_id`, UUID PK, `created_at/by`, `updated_at/by`, `deleted_at/by` (soft-delete); timestamps em `TIMESTAMPTZ` exibidos no fuso default `America/Sao_Paulo`
+- [x] **CORE-01**: Gestor (admin do tenant) pode se autenticar e ver apenas dados do seu tenant — isolamento por `tenant_id` em todas as queries e middleware
+- [x] **CORE-02**: Operador autenticado pode executar ações CRUD limitadas por role; tentativas cross-tenant são bloqueadas com 403 e log de auditoria
+- [x] **CORE-03**: Toda entidade persistida tem `tenant_id`, UUID PK, `created_at/by`, `updated_at/by`, `deleted_at/by` (soft-delete); timestamps em `TIMESTAMPTZ` exibidos no fuso default `America/Sao_Paulo`
 
 ### M1 — Clientes
 
@@ -103,16 +103,16 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 
 ### UX & Branding
 
-- [ ] **UX-01**: Frontend usa o sistema visual [Huashu Design](https://github.com/alchaincyf/huashu-design) — tokens (cores, tipografia, espaçamento) e componentes consistentes em todas as páginas
-- [ ] **UX-02**: Interface é responsiva (web cobre mobile — PRD §1.3 exclui app nativo)
+- [x] **UX-01**: Frontend usa o sistema visual [Huashu Design](https://github.com/alchaincyf/huashu-design) — tokens (cores, tipografia, espaçamento) e componentes consistentes em todas as páginas
+- [x] **UX-02**: Interface é responsiva (web cobre mobile — PRD §1.3 exclui app nativo)
 
 ### Segurança & LGPD
 
-- [ ] **SEC-01**: Roles implementam matriz da PRD §9.1 (admin / operador / cliente-portal)
-- [ ] **SEC-02**: CPF, passaporte e data_nascimento são mascarados em logs e criptografados at-rest
+- [x] **SEC-01**: Roles implementam matriz da PRD §9.1 (admin / operador / cliente-portal)
+- [x] **SEC-02**: CPF, passaporte e data_nascimento são mascarados em logs e criptografados at-rest
 - [ ] **SEC-03**: Senhas de programas de fidelidade NÃO são armazenadas em nenhum formato no MVP
 - [ ] **SEC-04**: Aceite LGPD no formulário de onboarding é registrado com timestamp + IP
-- [ ] **SEC-05**: `audit_logs` registra criação/edição/exclusão de movimentações, emissões e ajustes
+- [x] **SEC-05**: `audit_logs` registra criação/edição/exclusão de movimentações, emissões e ajustes
 
 ---
 
@@ -147,9 +147,9 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 
 | REQ-ID | Phase | Status |
 |--------|-------|--------|
-| CORE-01 | Phase 1 | Pending |
-| CORE-02 | Phase 1 | Pending |
-| CORE-03 | Phase 1 | Pending |
+| CORE-01 | Phase 1 | Complete |
+| CORE-02 | Phase 1 | Complete |
+| CORE-03 | Phase 1 | Complete |
 | CLI-01  | Phase 2 | Pending |
 | CLI-02  | Phase 2 | Pending |
 | CLI-03  | Phase 2 | Pending |
@@ -209,13 +209,13 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | LEM-03  | Phase 6 | Pending |
 | LEM-04  | Phase 6 | Pending |
 | LEM-05  | Phase 6 | Pending |
-| UX-01   | Phase 1 | Pending |
-| UX-02   | Phase 1 | Pending |
-| SEC-01  | Phase 1 | Pending |
-| SEC-02  | Phase 1 | Pending |
+| UX-01   | Phase 1 | Complete |
+| UX-02   | Phase 1 | Complete |
+| SEC-01  | Phase 1 | Complete |
+| SEC-02  | Phase 1 | Complete |
 | SEC-03  | Phase 6 | Pending |
 | SEC-04  | Phase 2 | Pending |
-| SEC-05  | Phase 1 | Pending |
+| SEC-05  | Phase 1 | Complete |
 
 ### Coverage por Fase
 

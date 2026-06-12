@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 01
-current_plan: 5
-status: executing
-last_updated: "2026-06-12T04:30:00.000Z"
+current_phase: 02
+current_plan: 1
+status: phase-complete
+last_updated: "2026-06-12T04:25:00.000Z"
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 5
-  completed_plans: 4
-  percent: 13
+  completed_plans: 5
+  percent: 17
 ---
 
 # STATE — GestorMilhas
@@ -26,24 +26,25 @@ progress:
 
 ## Current Position
 
-Phase: 01 (foundation-auth-slice) — EXECUTING
-Plan: 5 of 5 (plans 01-01, 01-02, 01-03, 01-04 complete)
+Phase: 01 (foundation-auth-slice) — **COMPLETE** ✓
+Plan: 5/5 (walking skeleton smoke proven green; see `01-WALKING-SKELETON-PROOF.md`)
+Next: Phase 02 (clientes-passageiros-onboarding) — awaiting kickoff.
 
-- **Current phase:** 01
-- **Current plan:** 5
-- **Status:** Executing Phase 01
-- **Progress:** Phase 0/6 complete; plan 4/5 of Phase 1 done.
+- **Current phase:** 02 (not yet started)
+- **Current plan:** 1 (to be planned)
+- **Status:** Phase 01 complete; Phase 02 not started
+- **Progress:** Phase 1/6 complete; all 5 Phase 1 plans done; smoke exit code 0.
 
 ```
-[~][ ][ ][ ][ ][ ]   0/6 phases (Phase 1: 4/5 plans)
+[x][ ][ ][ ][ ][ ]   1/6 phases (Phase 1 ✓ walking skeleton green)
 ```
 
 ## Performance Metrics
 
-- Phases complete: 0/6
-- Requirements complete: 8/69 (CORE-01, CORE-02, CORE-03, SEC-01, SEC-02, SEC-05 from 01-03; UX-01, UX-02 from 01-04)
-- Plans complete: 4 (01-01 monorepo scaffold; 01-02 shared contracts + Huashu UI; 01-03 API foundation + auth slice; 01-04 web /login + /clientes + RequireAuth)
-- Last activity: 2026-06-12 (plan 01-04 executed)
+- Phases complete: 1/6 (Phase 1 ✓)
+- Requirements complete: 8/69 (CORE-01, CORE-02, CORE-03, UX-01, UX-02, SEC-01, SEC-02, SEC-05 — all 8 Phase 1 REQ-IDs)
+- Plans complete: 5 (01-01 monorepo scaffold; 01-02 shared contracts + Huashu UI; 01-03 API foundation + auth slice; 01-04 web /login + /clientes + RequireAuth; 01-05 CI + seeds + walking-skeleton smoke proof)
+- Last activity: 2026-06-12 (plan 01-05 executed; walking-skeleton smoke exits 0)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -51,6 +52,7 @@ Plan: 5 of 5 (plans 01-01, 01-02, 01-03, 01-04 complete)
 | 01    | 02   | ~9 min   | 3     | 33    | 3       |
 | 01    | 03   | ~22 min  | 3     | 34    | 4       |
 | 01    | 04   | ~12 min  | 2     | 19    | 2       |
+| 01    | 05   | ~18 min  | 3     | 6     | 4       |
 
 ## Accumulated Context
 
@@ -87,18 +89,17 @@ Plan: 5 of 5 (plans 01-01, 01-02, 01-03, 01-04 complete)
 
 ## Session Continuity
 
-- **Last session:** 2026-06-12T04:30:00.000Z
-- **Stopped at:** Completed plan 01-04 (Vite+React 18 web app — /login + /clientes empty state + RequireAuth guard + typed apiClient with single-flight refresh-on-401, in-memory authStorage, 9/9 component tests green, prod build 367 KB JS gzip 114 KB)
-- **Next action:** Execute plan 01-05 — CI + seeds + walking-skeleton smoke proof.
+- **Last session:** 2026-06-12T04:25:00.000Z
+- **Stopped at:** Phase 1 COMPLETE — walking-skeleton smoke exits 0 (audit_logs total 2, login_success 2); PROOF.md committed; all 5 SCs + 8 REQ-IDs proven green.
+- **Next action:** Plan Phase 2 (Clientes + Passageiros + Onboarding) — `/gsd-execute-phase 02`.
 - **Files of interest:**
-  - `.planning/phases/01-foundation-auth-slice/01-04-SUMMARY.md` — what just shipped
-  - `.planning/phases/01-foundation-auth-slice/01-05-PLAN.md` — next plan
-  - `.planning/phases/01-foundation-auth-slice/01-SKELETON.md` — cross-cutting contracts
-  - `apps/web/src/lib/api-client.ts` — typed envelope client + refresh singleton (F-1)
-  - `apps/web/src/router.tsx` — route table (/login, /logout, /, /clientes, *)
-  - `apps/web/src/features/auth/LoginPage.tsx` — /login view
-  - `apps/web/src/features/clientes/ClientesPage.tsx` — /clientes view
+  - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
+  - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
+  - `.planning/phases/01-foundation-auth-slice/01-SKELETON.md` — cross-cutting contracts (locked)
+  - `scripts/walking-skeleton-smoke.sh` — reusable end-to-end proof (re-runnable any time)
+  - `.github/workflows/ci.yml` — 3-job CI pipeline
+  - `apps/api/prisma/seed.ts` + `seed-data.ts` — DEV/TEST seeds
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-12 — plan 01-04 executed.*
+*Last updated: 2026-06-12 — plan 01-05 executed; Phase 1 complete.*

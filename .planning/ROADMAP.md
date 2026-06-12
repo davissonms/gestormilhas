@@ -34,7 +34,7 @@ Estes contratos são estabelecidos na Phase 1 e NÃO devem ser re-decididos nas 
 
 ## Phases
 
-- [ ] **Phase 1: Foundation + Auth Slice** — Scaffolding (Postgres + API REST + React/TSX/Tailwind + Huashu Design) e fatia vertical que prova multi-tenant: login → lista vazia de clientes.
+- [x] **Phase 1: Foundation + Auth Slice** — Scaffolding (Postgres + API REST + React/TSX/Tailwind + Huashu Design) e fatia vertical que prova multi-tenant: login → lista vazia de clientes. ✓ Walking skeleton smoke green (see `phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md`).
 - [ ] **Phase 2: Clientes + Passageiros + Onboarding** — Cadastro completo de clientes com timeline, passageiros vinculados e formulário público de onboarding com revisão.
 - [ ] **Phase 3: Contas-Programa + Livro-Caixa (core value #1)** — Coração do sistema: contas por programa, livro-caixa, saldo derivado (`v_saldo_conta`), CPM por conta, extrato, conferência mensal.
 - [ ] **Phase 4: Emissões (core value #2)** — Registro de emissão com snapshot de CPM, débito automático no livro-caixa, cálculo de economia e lembrete de check-in 48h.
@@ -62,7 +62,7 @@ Plans:
 - [x] 01-02-PLAN.md — Shared contracts (ApiResponse, Zod schemas) + Huashu Design system (tokens + 7 UI primitives) — see [01-02-SUMMARY.md](./phases/01-foundation-auth-slice/01-02-SUMMARY.md)
 - [x] 01-03-PLAN.md — API foundation: Prisma schema + tenant middleware + audit + PII encryption + auth routes + integration tests — see [01-03-SUMMARY.md](./phases/01-foundation-auth-slice/01-03-SUMMARY.md)
 - [x] 01-04-PLAN.md — Web app: /login + /clientes (empty) + /logout with RequireAuth, apiClient, AppShell — see [01-04-SUMMARY.md](./phases/01-foundation-auth-slice/01-04-SUMMARY.md)
-- [ ] 01-05-PLAN.md — CI + seeds + walking-skeleton smoke proof
+- [x] 01-05-PLAN.md — CI + seeds + walking-skeleton smoke proof — see [01-05-SUMMARY.md](./phases/01-foundation-auth-slice/01-05-SUMMARY.md) + [01-WALKING-SKELETON-PROOF.md](./phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md)
 **SKELETON.md:** [01-SKELETON.md](./phases/01-foundation-auth-slice/01-SKELETON.md)
 **UI hint:** yes
 
@@ -154,7 +154,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Auth Slice | 4/5 | In progress | - |
+| 1. Foundation + Auth Slice | 5/5 | ✓ Complete | 2026-06-12 |
 | 2. Clientes + Passageiros + Onboarding | 0/? | Not started | - |
 | 3. Contas-Programa + Livro-Caixa | 0/? | Not started | - |
 | 4. Emissões | 0/? | Not started | - |
@@ -167,4 +167,4 @@ Plans:
 
 All 69 v1 requirements (CORE/CLI/PAX/PROG/LC/EMI/TRF/CLB/DEM/PRT/LEM/UX/SEC) mapped to exactly one phase. See `.planning/REQUIREMENTS.md` traceability table.
 
-*Last updated: 2026-06-12 — plan 01-04 (web app /login + /clientes + RequireAuth) executed.*
+*Last updated: 2026-06-12 — Phase 1 complete (walking-skeleton smoke exit 0, PROOF.md recorded).*
