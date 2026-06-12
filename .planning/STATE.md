@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 02
-current_plan: 5
+current_plan: 6
 status: executing
-stopped_at: Plan 02-04 complete (6 onboarding endpoints — 4 auth + 2 public; LGPD server-side capture; rate-limit 10/min/IP; M-4/M-5/M-6 verified)
-last_updated: "2026-06-12T22:50:04.766Z"
+stopped_at: Plan 02-05 complete (7 UI primitives in @gestormilhas/ui + 4 clientes pages; 232/232 tests green)
+last_updated: "2026-06-11T20:10:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 12
-  completed_plans: 9
-  percent: 75
+  completed_plans: 10
+  percent: 83
 ---
 
 # STATE — GestorMilhas
@@ -29,23 +29,23 @@ progress:
 
 Phase: 02 (clientes-passageiros-onboarding) — EXECUTING
 Plan: 6 of 7
-Next: Plan 02-05 — Web UI (Clientes/Passageiros/Onboarding consumindo a API).
+Next: Plan 02-06 — Onboarding UI (PublicLayout + form público com LGPD + fila gestor + review/import/discard pages).
 
 - **Current phase:** 02
-- **Current plan:** 5
+- **Current plan:** 6
 - **Status:** Ready to execute
-- **Progress:** Phase 1/6 complete; Plans 02-01..02-04 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints; LGPD server-side capture; M-4/M-5/M-6 verified; 195/195 tests green).
+- **Progress:** Phase 1/6 complete; Plans 02-01..02-05 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints + 7 UI primitives + 4 clientes pages; 232/232 tests green).
 
 ```
-[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 4/7 plans)
+[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 5/7 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 1/6 (Phase 1 ✓)
 - Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04)
-- Plans complete: 9 (01-01..01-05 Phase 1; 02-01..02-04 Phase 2)
-- Last activity: 2026-06-11 (plan 02-04 executed; 195/195 tests green; 6 onboarding endpoints shipped; M-4/M-5/M-6 verified)
+- Plans complete: 10 (01-01..01-05 Phase 1; 02-01..02-05 Phase 2)
+- Last activity: 2026-06-11 (plan 02-05 executed; 232/232 tests green; 7 UI primitives + 4 clientes pages shipped)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -58,6 +58,7 @@ Next: Plan 02-05 — Web UI (Clientes/Passageiros/Onboarding consumindo a API).
 | 02    | 02   | ~30 min  | 3     | 18    | 3       |
 | 02    | 03   | ~25 min  | 2     | 8     | 2       |
 | 02    | 04   | ~30 min  | 3     | 17    | 3       |
+| 02    | 05   | ~40 min  | 3     | 28    | 3       |
 
 ## Accumulated Context
 
@@ -94,9 +95,9 @@ Next: Plan 02-05 — Web UI (Clientes/Passageiros/Onboarding consumindo a API).
 
 ## Session Continuity
 
-- **Last session:** 2026-06-11T00:00:00.000Z
-- **Stopped at:** Plan 02-04 complete (6 onboarding endpoints — 4 auth + 2 public; LGPD server-side capture; rate-limit 10/min/IP; M-4/M-5/M-6 verified)
-- **Next action:** Execute Plan 02-05 — Web UI (Clientes/Passageiros/Onboarding páginas).
+- **Last session:** 2026-06-11T20:10:00.000Z
+- **Stopped at:** Plan 02-05 complete (7 UI primitives in @gestormilhas/ui + 4 clientes pages; 232/232 tests green; production build 402kB/123kB gzip)
+- **Next action:** Execute Plan 02-06 — Onboarding UI (PublicLayout + form público + fila gestor + review/import/discard).
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
@@ -107,4 +108,4 @@ Next: Plan 02-05 — Web UI (Clientes/Passageiros/Onboarding consumindo a API).
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-11 — plan 02-04 executed; 6 onboarding endpoints shipped; 195/195 tests green; M-4/M-5/M-6 verified.*
+*Last updated: 2026-06-11 — plan 02-05 executed; 7 UI primitives + 4 clientes pages shipped; 232/232 tests green.*
