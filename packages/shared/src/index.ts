@@ -2,5 +2,8 @@ export * from './api-envelope.js';
 export * from './error-codes.js';
 export * from './schemas/auth.js';
 export * from './schemas/pagination.js';
+export * from './schemas/clientes.js';
 export * from './types/jwt-payload.js';
+export * from './types/historico.js';
 export * from './cpf.js';
+export * from './age.js';

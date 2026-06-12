@@ -12,8 +12,11 @@
     "./error-codes": "./src/error-codes.ts",
     "./schemas/auth": "./src/schemas/auth.ts",
     "./schemas/pagination": "./src/schemas/pagination.ts",
+    "./schemas/clientes": "./src/schemas/clientes.ts",
     "./types/jwt-payload": "./src/types/jwt-payload.ts",
-    "./cpf": "./src/cpf.ts"
+    "./types/historico": "./src/types/historico.ts",
+    "./cpf": "./src/cpf.ts",
+    "./age": "./src/age.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json --noEmit",
