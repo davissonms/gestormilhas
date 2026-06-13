@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 03
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Plan 03-02 complete (Contas API — 5 endpoints + service + 25 testes)
-last_updated: "2026-06-13T06:35:00.000Z"
+stopped_at: Plan 03-03 complete (Movimentações API — 3 endpoints + provas matemáticas saldo+CPM)
+last_updated: "2026-06-13T07:00:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 18
-  completed_plans: 14
-  percent: 78
+  completed_plans: 15
+  percent: 83
 ---
 
 # STATE — GestorMilhas
@@ -28,24 +28,24 @@ progress:
 ## Current Position
 
 Phase: 03 (contas-programa-livro-caixa) — EXECUTING
-Plan: 3 of 6
-Next: Plan 03-03 — Movimentações API (POST 3 tipos branco-listados + DELETE com motivo + GET extrato paginado/filtrado + provas matemáticas saldo+CPM).
+Plan: 4 of 6
+Next: Plan 03-04 — Atualizar-saldo (conferência mensal, fluxo igual/divergente, lembrete saldo_mensal idempotente + GET /lembretes).
 
 - **Current phase:** 03
-- **Current plan:** 3
-- **Status:** Executing Phase 03 — Contas API shipped, prossegue para Movimentações
-- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/view shipped; Plan 03-02 Contas API shipped (5 endpoints + service queryViewSaldosByContaIds tenant-safe + 25 novos testes → 162/162 verde).
+- **Current plan:** 4
+- **Status:** Executing Phase 03 — Movimentações API shipped (livro-caixa funcional), prossegue para Atualizar-saldo
+- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/view shipped; Plan 03-02 Contas API shipped; Plan 03-03 Movimentações API shipped (3 endpoints + provas matemáticas saldo+CPM ponderado + LC-07 isolamento; +43 novos testes → 205/205 verde).
 
 ```
-[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 2/6 plans)
+[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 3/6 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 2/6 (Phase 1 ✓, Phase 2 ✓)
-- Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04 — todos os 10 REQs de Phase 2 marcados Complete)
-- Plans complete: 14 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01..03-02 Phase 3)
-- Last activity: 2026-06-13 (plan 03-02 executed; Contas API 5 endpoints + service queryViewSaldosByContaIds tenant-safe via INNER JOIN; +25 testes; 162/162 API tests green)
+- Requirements complete: 25/69 (Phase 1 + Phase 2 + LC-01..06 cobertos por 03-03)
+- Plans complete: 15 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01..03-03 Phase 3)
+- Last activity: 2026-06-13 (plan 03-03 executed; Movimentações API 3 endpoints — POST whitelist 3 tipos + DELETE motivo + GET extrato paginado com meta saldo/CPM; +43 testes incluindo 12 provas matemáticas saldo/CPM/LC-07; 205/205 API tests green)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -63,6 +63,7 @@ Next: Plan 03-03 — Movimentações API (POST 3 tipos branco-listados + DELETE 
 | 02    | 07   | ~25 min  | 4     | 4     | 1       |
 | 03    | 01   | ~12 min  | 2     | 10    | 2       |
 | 03    | 02   | ~25 min  | 3     | 9     | 3       |
+| 03    | 03   | ~20 min  | 3     | 12    | 3       |
 
 ## Accumulated Context
 
