@@ -15,3 +15,7 @@ export * from './schemas/contas.js';
 export * from './types/contas.js';
 export * from './schemas/movimentacoes.js';
 export * from './types/movimentacoes.js';
+export * from './schemas/atualizar-saldo.js';
+export * from './schemas/lembretes.js';
+export * from './types/lembretes.js';
+export * from './dates.js';
