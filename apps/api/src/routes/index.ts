@@ -6,6 +6,7 @@ import { passageirosRoutes } from './passageiros.js';
 import { onboardingRoutes } from './onboarding.js';
 import { publicOnboardingRoutes } from './public-onboarding.js';
 import { contasRoutes } from './contas.js';
+import { movimentacoesRoutes } from './movimentacoes.js';
 
 export async function registerRoutes(app: FastifyInstance): Promise<void> {
   await app.register(
@@ -17,6 +18,7 @@ export async function registerRoutes(app: FastifyInstance): Promise<void> {
       await onboardingRoutes(api);
       await publicOnboardingRoutes(api);
       await contasRoutes(api);
+      await movimentacoesRoutes(api);
     },
     { prefix: '/api/v1' },
   );
