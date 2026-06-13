@@ -109,7 +109,7 @@ Plans:
 - [x] 03-01-PLAN.md — Schema (ContaPrograma + MovimentacaoMilha + Lembrete) + view v_saldo_conta + cpm_brl GENERATED + partial unique + 5 indexes + tenant middleware + audit + logger + ESLint allowlist + [BLOCKING] migrate ✓ 2026-06-13 (137/137 tests)
 - [x] 03-02-PLAN.md — Contas API (5 endpoints CRUD + service queryViewSaldosByContaIds JOIN tenant-safe + integration tests CRUD + cross-tenant + partial-unique-reentrante) ✓ 2026-06-13 (162/162 tests) — see [03-02-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-02-SUMMARY.md)
 - [x] 03-03-PLAN.md — Movimentações API (POST 3 tipos brancos-listados / DELETE com motivo / GET extrato paginado filtrado + saldo+cpm meta) + provas matemáticas saldo-view + cpm-médio ✓ 2026-06-13 (205/205 tests) — see [03-03-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-03-SUMMARY.md)
-- [ ] 03-04-PLAN.md — Atualizar-saldo (igual / divergente / pós-ajuste) + lembrete saldo_mensal idempotente + GET /lembretes
+- [x] 03-04-PLAN.md — Atualizar-saldo (igual / divergente / pós-ajuste) + lembrete saldo_mensal idempotente + GET /lembretes + addMonths clamp fim de mês ✓ 2026-06-13 (223 API tests + 51 shared) — see [03-04-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-04-SUMMARY.md)
 - [ ] 03-05-PLAN.md — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage (/contas/:id) + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) + checkpoint humano Huashu/375px
 - [ ] 03-06-PLAN.md — scripts/phase3-smoke.sh end-to-end + CI job phase3-smoke + 03-VERIFICATION.md mapeando 11 REQs
 **UI hint:** yes

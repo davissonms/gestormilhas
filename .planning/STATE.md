@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 03
-current_plan: 4
+current_plan: 5
 status: executing
-stopped_at: Plan 03-03 complete (Movimentações API — 3 endpoints + provas matemáticas saldo+CPM)
-last_updated: "2026-06-13T07:00:00.000Z"
+stopped_at: Plan 03-04 complete (Conferência mensal de saldo + GET /lembretes + addMonths clamp)
+last_updated: "2026-06-13T07:30:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 18
-  completed_plans: 15
-  percent: 83
+  completed_plans: 16
+  percent: 89
 ---
 
 # STATE — GestorMilhas
@@ -28,24 +28,24 @@ progress:
 ## Current Position
 
 Phase: 03 (contas-programa-livro-caixa) — EXECUTING
-Plan: 4 of 6
-Next: Plan 03-04 — Atualizar-saldo (conferência mensal, fluxo igual/divergente, lembrete saldo_mensal idempotente + GET /lembretes).
+Plan: 5 of 6
+Next: Plan 03-05 — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) + checkpoint humano Huashu/375px.
 
 - **Current phase:** 03
-- **Current plan:** 4
-- **Status:** Executing Phase 03 — Movimentações API shipped (livro-caixa funcional), prossegue para Atualizar-saldo
-- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/view shipped; Plan 03-02 Contas API shipped; Plan 03-03 Movimentações API shipped (3 endpoints + provas matemáticas saldo+CPM ponderado + LC-07 isolamento; +43 novos testes → 205/205 verde).
+- **Current plan:** 5
+- **Status:** Executing Phase 03 — Conferência mensal de saldo + lembrete idempotente shipped; falta UI (03-05) e smoke (03-06)
+- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/view shipped; Plan 03-02 Contas API shipped; Plan 03-03 Movimentações API shipped; Plan 03-04 Atualizar-saldo + GET /lembretes shipped (POST /contas/:id/atualizar-saldo com fluxo igual/divergente/sugestão de ajuste; upsert idempotente de lembrete saldo_mensal; addMonths com clamp 31/jan→28-29/fev; +18 API tests + 9 shared tests → 223 API / 51 shared verde).
 
 ```
-[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 3/6 plans)
+[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 4/6 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 2/6 (Phase 1 ✓, Phase 2 ✓)
-- Requirements complete: 25/69 (Phase 1 + Phase 2 + LC-01..06 cobertos por 03-03)
-- Plans complete: 15 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01..03-03 Phase 3)
-- Last activity: 2026-06-13 (plan 03-03 executed; Movimentações API 3 endpoints — POST whitelist 3 tipos + DELETE motivo + GET extrato paginado com meta saldo/CPM; +43 testes incluindo 12 provas matemáticas saldo/CPM/LC-07; 205/205 API tests green)
+- Requirements complete: 27/69 (Phase 1 + Phase 2 + LC-01..06 + PROG-03 + PROG-04)
+- Plans complete: 16 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01..03-04 Phase 3)
+- Last activity: 2026-06-13 (plan 03-04 executed; POST /contas/:id/atualizar-saldo + GET /lembretes; upsert idempotente de lembrete saldo_mensal; addMonths com clamp fim de mês; +18 API + 9 shared tests → 223 API / 51 shared green)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -64,6 +64,7 @@ Next: Plan 03-04 — Atualizar-saldo (conferência mensal, fluxo igual/divergent
 | 03    | 01   | ~12 min  | 2     | 10    | 2       |
 | 03    | 02   | ~25 min  | 3     | 9     | 3       |
 | 03    | 03   | ~20 min  | 3     | 12    | 3       |
+| 03    | 04   | ~25 min  | 2     | 13    | 2       |
 
 ## Accumulated Context
 
@@ -100,9 +101,9 @@ Next: Plan 03-04 — Atualizar-saldo (conferência mensal, fluxo igual/divergent
 
 ## Session Continuity
 
-- **Last session:** 2026-06-13T06:35:00.000Z
-- **Stopped at:** Plan 03-02 complete (Contas API + service + 25 testes; 162/162 verde)
-- **Next action:** Execute Plan 03-03 — Movimentações API (POST/DELETE/extrato + provas matemáticas).
+- **Last session:** 2026-06-13T07:30:00.000Z
+- **Stopped at:** Plan 03-04 complete (Conferência mensal + GET /lembretes + addMonths; 223/223 API tests + 51/51 shared verde)
+- **Next action:** Execute Plan 03-05 — Web UI (tab Programas + ContaDetailPage + 3 modais; checkpoint Huashu/375px).
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
@@ -113,4 +114,4 @@ Next: Plan 03-04 — Atualizar-saldo (conferência mensal, fluxo igual/divergent
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-12 — plan 02-07 executed; phase2-smoke.sh + CI job phase2-smoke + 02-VERIFICATION.md shipped; Phase 2 closed (10/10 REQ-IDs Complete); human UI checkpoint pendente para release.*
+*Last updated: 2026-06-13 — plan 03-04 executed; POST /contas/:id/atualizar-saldo + GET /lembretes + addMonths clamp; PROG-03/04 Complete; 223 API tests + 51 shared tests green.*
