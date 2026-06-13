@@ -13,3 +13,5 @@ export * from './age.js';
 export * from './programas.js';
 export * from './schemas/contas.js';
 export * from './types/contas.js';
+export * from './schemas/movimentacoes.js';
+export * from './types/movimentacoes.js';
