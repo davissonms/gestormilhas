@@ -104,7 +104,14 @@ Plans:
   4. Gestor registra uma conferência manual de saldo; se o valor conferido divergir do calculado, o sistema EXIGE um ajuste positivo/negativo com descrição obrigatória (gravado em audit_logs); o lembrete de saldo é renovado +1 mês.
   5. Saldo e CPM permanecem isolados por `conta_programa` — não existe nenhum endpoint que retorne saldo consolidado entre programas de um cliente.
   6. Gestor pode excluir (soft-delete) uma movimentação informando motivo obrigatório, que aparece em audit_logs e altera o saldo recalculado.
-**Plans:** TBD
+**Plans:** 6 plans
+Plans:
+- [ ] 03-01-PLAN.md — Schema (ContaPrograma + MovimentacaoMilha + Lembrete) + view v_saldo_conta + cpm_brl GENERATED + partial unique + 5 indexes + tenant middleware + audit + logger + ESLint allowlist + [BLOCKING] migrate
+- [ ] 03-02-PLAN.md — Contas API (5 endpoints CRUD + service queryViewSaldosByContaIds JOIN tenant-safe + integration tests CRUD + cross-tenant + partial-unique-reentrante)
+- [ ] 03-03-PLAN.md — Movimentações API (POST 3 tipos brancos-listados / DELETE com motivo / GET extrato paginado filtrado + saldo+cpm meta) + provas matemáticas saldo-view + cpm-médio
+- [ ] 03-04-PLAN.md — Atualizar-saldo (igual / divergente / pós-ajuste) + lembrete saldo_mensal idempotente + GET /lembretes
+- [ ] 03-05-PLAN.md — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage (/contas/:id) + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) + checkpoint humano Huashu/375px
+- [ ] 03-06-PLAN.md — scripts/phase3-smoke.sh end-to-end + CI job phase3-smoke + 03-VERIFICATION.md mapeando 11 REQs
 **UI hint:** yes
 
 ---

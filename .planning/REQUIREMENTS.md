@@ -269,3 +269,26 @@ Each Phase 2 requirement is addressed by one or more PLAN files. Plans live at `
 | SEC-04 | 02-04-PLAN, 02-06-PLAN, 02-07-PLAN | 02-04 Task 1 (submitOnboarding captura lgpd_aceite_em/ip/ua server-side); 02-04 Task 3 (onboarding-public-submit.test.ts anti-forgery + LGPD_REQUIRED); 02-06 Task 2 (LgpdCheckbox obrigatório); 02-07 Task 1 (phase2-smoke step 15 valida row LGPD não-null) |
 
 **Coverage assertion:** All 10 Phase 2 REQ-IDs are covered by at least one PLAN task with a verification command. None are deferred. None are simplified.
+
+
+---
+
+## Plan References (Phase 3)
+
+Each Phase 3 requirement is addressed by one or more PLAN files. Plans live at `.planning/phases/03-contas-programa-livro-caixa/`.
+
+| REQ-ID | Plan(s) | Specific Tasks |
+|--------|---------|----------------|
+| PROG-01 | 03-01-PLAN, 03-02-PLAN, 03-05-PLAN | 03-01 Task 1+2 (schema ContaPrograma + migrate); 03-02 Task 3 (POST /clientes/:id/contas + contas-crud.test.ts); 03-05 Task 1 (ProgramaFormModal + autocomplete SEED_PROGRAMAS) |
+| PROG-02 | 03-01-PLAN, 03-02-PLAN, 03-03-PLAN | 03-01 Task 2 (CREATE VIEW v_saldo_conta no migration SQL); 03-02 Task 2 (queryViewSaldosByContaIds JOIN tenant-safe); 03-03 Task 3 (movimentacao-saldo-view.test.ts prova matemática); enforce: NO `saldo` column in `conta_programa` |
+| PROG-03 | 03-04-PLAN, 03-05-PLAN | 03-04 Task 1+2 (conferirSaldoManual + POST /contas/:id/atualizar-saldo + atualizar-saldo.test.ts); 03-05 Task 3 (AtualizarSaldoModal fluxo 2 passos com ajuste explícito) |
+| PROG-04 | 03-04-PLAN | 03-04 Task 1 (upsertLembreteSaldoMensal idempotente + addMonths); 03-04 Task 2 (atualizar-saldo.test.ts step "idempotência do upsert" e "lembrete row criada com disparar_em +1 mês") |
+| LC-01  | 03-01-PLAN, 03-03-PLAN | 03-01 Task 1 (enum MovimentacaoTipo 10 valores); 03-03 Task 1 (TIPOS_MANUAIS + SINAL_BY_TIPO derivado); 03-03 Task 2 (movimentacao-create.test.ts cobre tipos brancos-listados + bloqueio reservados) |
+| LC-02  | 03-01-PLAN, 03-03-PLAN | 03-01 Task 2 (cpm_brl GENERATED ALWAYS AS ... STORED no migration); 03-03 Task 3 (movimentacao-cpm-medio.test.ts assert cpm_brl por linha + Postgres rejeita INSERT explícito) |
+| LC-03  | 03-03-PLAN | 03-03 Task 1 (createMovimentacaoSchema com refines CUSTO_REQUIRED + DESCRICAO_REQUIRED_FOR_AJUSTE); 03-03 Task 2 (POST /contas/:id/movimentacoes + movimentacao-create.test.ts cobre validações) |
+| LC-04  | 03-03-PLAN | 03-03 Task 1 (deleteMovimentacaoSchema motivo min 10 chars); 03-03 Task 2 (DELETE /movimentacoes/:id + audit MOVIMENTACAO_ARCHIVED com motivo no payload); 03-03 Task 2 (movimentacao-soft-delete.test.ts) |
+| LC-05  | 03-01-PLAN, 03-03-PLAN | 03-01 Task 2 (view v_saldo_conta agrega custo_acumulado_entradas + milhas_acumuladas_entradas separados); 03-02 Task 1 (serializeSaldo computa CPM médio = custo/milhas*1000); 03-03 Task 3 (movimentacao-cpm-medio.test.ts saídas não alteram + entradas sem custo diluem) |
+| LC-06  | 03-03-PLAN, 03-05-PLAN | 03-03 Task 1 (extratoQuerySchema com tipo/from/to/page/pageSize); 03-03 Task 2 (GET /contas/:id/extrato + meta {saldo, cpm_medio_brl}); 03-03 Task 2 (movimentacao-extrato.test.ts); 03-05 Task 2 (ExtratoTab DataTable filtrável + paginado) |
+| LC-07  | 03-02-PLAN, 03-03-PLAN, 03-05-PLAN, 03-06-PLAN | 03-02 (NENHUM endpoint agrega cross-conta); 03-03 Task 3 (movimentacao-saldo-view.test.ts caso 3 — 2 contas, saldos isolados); 03-05 Task 1 (ProgramasTab lista lado a lado sem soma); 03-06 Task 1 (smoke step 18 grep no JSON contra `saldo_total`/`saldo_consolidado`) |
+
+**Coverage assertion:** All 11 Phase 3 REQ-IDs are covered by at least one PLAN task with a verification command. None are deferred. None are simplified. View `v_saldo_conta` materialization (D-06) and gráfico de saldo no tempo (Deferred Ideas, 03-CONTEXT) are not requirements — they are explicitly out of scope for v1.
