@@ -243,3 +243,104 @@ jobs:
       - name: Dump API log on failure
         if: failure()
         run: tail -200 /tmp/api.log || true
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Job 5 — Phase 3 end-to-end smoke (live HTTP against booted API)
+  # Proves: conta-programa CRUD + livro-caixa (entrada/ajuste) + extrato +
+  # CPM ponderado + conferência mensal (igual/divergente) + lembrete
+  # saldo_mensal + DELETE com motivo + cross-tenant block + LC-07
+  # (no aggregation cross-conta) + PII redaction + audit coverage.
+  # Compõe sobre phase2-smoke (que por sua vez roda Phase 1) como
+  # regression gate quando SKIP_PHASE2 não está setado.
+  # ─────────────────────────────────────────────────────────────────────
+  phase3-smoke:
+    name: Phase 3 E2E Smoke
+    runs-on: ubuntu-latest
+    needs: [api-test]
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: gestor
+          POSTGRES_PASSWORD: gestor_dev
+          POSTGRES_DB: gestormilhas_dev
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U gestor -d gestormilhas_dev"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://gestor:gestor_dev@localhost:5433/gestormilhas_dev
+      JWT_ACCESS_SECRET: ci-access-secret-min-32-bytes-long-ok
+      JWT_REFRESH_SECRET: ci-refresh-secret-min-32-bytes-long-ok
+      JWT_ACCESS_TTL: 15m
+      JWT_REFRESH_TTL: 7d
+      # Test-only base64 keys — never reused in prod.
+      PII_ENCRYPTION_KEY: aGVsbG8taGVsbG8taGVsbG8taGVsbG8taGVsbG8taGVsbG8=
+      CPF_HASH_KEY: zc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc0=
+      WEB_ORIGIN: http://localhost:3000
+      API_PORT: '3001'
+      NODE_ENV: development
+      LOG_LEVEL: warn
+      # Phase 3 smoke runs the Phase 2 smoke as regression gate (which itself
+      # gates on Phase 1). In CI we still want the explicit chain green.
+      SKIP_PHASE1: '1'
+      SKIP_PHASE2: '0'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install psql client + jq
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client jq
+
+      - name: Enable pgcrypto + uuid-ossp
+        run: |
+          PGPASSWORD=gestor_dev psql -h localhost -p 5433 -U gestor -d gestormilhas_dev -c "CREATE EXTENSION IF NOT EXISTS pgcrypto;"
+          PGPASSWORD=gestor_dev psql -h localhost -p 5433 -U gestor -d gestormilhas_dev -c "CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\";"
+
+      - name: Generate Prisma client
+        run: pnpm --filter @gestormilhas/api exec prisma generate
+
+      - name: Apply migrations
+        run: pnpm --filter @gestormilhas/api exec prisma migrate deploy
+
+      - name: Seed
+        run: pnpm db:seed
+
+      - name: Start API in background
+        run: |
+          (cd apps/api && pnpm exec tsx src/server.ts > /tmp/api.log 2>&1 &)
+          for i in {1..40}; do
+            if curl -fsS http://localhost:3001/api/v1/health >/dev/null 2>&1; then
+              echo "API up"; exit 0
+            fi
+            sleep 0.5
+          done
+          echo "API failed to start"; tail -50 /tmp/api.log; exit 1
+
+      - name: Run phase3-smoke.sh
+        env:
+          SMOKE_PSQL_DIRECT: '1'
+          SMOKE_SKIP_SETUP: '1'
+          SMOKE_API_ALREADY_RUNNING: '1'
+        run: bash scripts/phase3-smoke.sh
+
+      - name: Dump API log on failure
+        if: failure()
+        run: tail -200 /tmp/api.log || true
