@@ -107,7 +107,7 @@ Plans:
 **Plans:** 6 plans
 Plans:
 - [x] 03-01-PLAN.md — Schema (ContaPrograma + MovimentacaoMilha + Lembrete) + view v_saldo_conta + cpm_brl GENERATED + partial unique + 5 indexes + tenant middleware + audit + logger + ESLint allowlist + [BLOCKING] migrate ✓ 2026-06-13 (137/137 tests)
-- [ ] 03-02-PLAN.md — Contas API (5 endpoints CRUD + service queryViewSaldosByContaIds JOIN tenant-safe + integration tests CRUD + cross-tenant + partial-unique-reentrante)
+- [x] 03-02-PLAN.md — Contas API (5 endpoints CRUD + service queryViewSaldosByContaIds JOIN tenant-safe + integration tests CRUD + cross-tenant + partial-unique-reentrante) ✓ 2026-06-13 (162/162 tests) — see [03-02-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-02-SUMMARY.md)
 - [ ] 03-03-PLAN.md — Movimentações API (POST 3 tipos brancos-listados / DELETE com motivo / GET extrato paginado filtrado + saldo+cpm meta) + provas matemáticas saldo-view + cpm-médio
 - [ ] 03-04-PLAN.md — Atualizar-saldo (igual / divergente / pós-ajuste) + lembrete saldo_mensal idempotente + GET /lembretes
 - [ ] 03-05-PLAN.md — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage (/contas/:id) + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) + checkpoint humano Huashu/375px
@@ -171,7 +171,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation + Auth Slice | 5/5 | ✓ Complete | 2026-06-12 |
 | 2. Clientes + Passageiros + Onboarding | 7/7 | ✓ Complete | 2026-06-12 |
-| 3. Contas-Programa + Livro-Caixa | 0/? | Not started | - |
+| 3. Contas-Programa + Livro-Caixa | 2/6 | In progress | - |
 | 4. Emissões | 0/? | Not started | - |
 | 5. Transferências + Clube + Expirações + Jobs | 0/? | Not started | - |
 | 6. Demandas + Lembretes + Dashboard + Portal | 0/? | Not started | - |

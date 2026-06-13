@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 03
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Plan 03-01 complete (schema + view + migration + tests)
-last_updated: "2026-06-13T06:10:00.000Z"
+stopped_at: Plan 03-02 complete (Contas API — 5 endpoints + service + 25 testes)
+last_updated: "2026-06-13T06:35:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 18
-  completed_plans: 13
-  percent: 72
+  completed_plans: 14
+  percent: 78
 ---
 
 # STATE — GestorMilhas
@@ -28,24 +28,24 @@ progress:
 ## Current Position
 
 Phase: 03 (contas-programa-livro-caixa) — EXECUTING
-Plan: 2 of 6
-Next: Plan 03-02 — service/route layer para conta_programa + GET extrato + JOIN com v_saldo_conta.
+Plan: 3 of 6
+Next: Plan 03-03 — Movimentações API (POST 3 tipos branco-listados + DELETE com motivo + GET extrato paginado/filtrado + provas matemáticas saldo+CPM).
 
 - **Current phase:** 03
-- **Current plan:** 2
-- **Status:** Executing Phase 03 — foundation shipped
-- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/migration/view/tests shipped (3 modelos + v_saldo_conta + cpm_brl GENERATED + 5 partial indexes + partial unique M-1 + tenant middleware/audit/logger/ESLint extensions + SEED_PROGRAMAS; 137/137 tests verdes).
+- **Current plan:** 3
+- **Status:** Executing Phase 03 — Contas API shipped, prossegue para Movimentações
+- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/view shipped; Plan 03-02 Contas API shipped (5 endpoints + service queryViewSaldosByContaIds tenant-safe + 25 novos testes → 162/162 verde).
 
 ```
-[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 1/6 plans)
+[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 2/6 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 2/6 (Phase 1 ✓, Phase 2 ✓)
 - Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04 — todos os 10 REQs de Phase 2 marcados Complete)
-- Plans complete: 13 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01 Phase 3)
-- Last activity: 2026-06-13 (plan 03-01 executed; schema + v_saldo_conta view + cpm_brl GENERATED + partial unique M-1 + 5 partial indexes + tenant/audit/logger/ESLint extensions + SEED_PROGRAMAS; 137/137 API tests green)
+- Plans complete: 14 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01..03-02 Phase 3)
+- Last activity: 2026-06-13 (plan 03-02 executed; Contas API 5 endpoints + service queryViewSaldosByContaIds tenant-safe via INNER JOIN; +25 testes; 162/162 API tests green)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -62,6 +62,7 @@ Next: Plan 03-02 — service/route layer para conta_programa + GET extrato + JOI
 | 02    | 06   | ~50 min  | 3     | 21    | 3       |
 | 02    | 07   | ~25 min  | 4     | 4     | 1       |
 | 03    | 01   | ~12 min  | 2     | 10    | 2       |
+| 03    | 02   | ~25 min  | 3     | 9     | 3       |
 
 ## Accumulated Context
 
@@ -98,9 +99,9 @@ Next: Plan 03-02 — service/route layer para conta_programa + GET extrato + JOI
 
 ## Session Continuity
 
-- **Last session:** 2026-06-13T06:10:00.000Z
-- **Stopped at:** Plan 03-01 complete (schema/migration/view/tests)
-- **Next action:** Execute Plan 03-02 — `/gsd-execute-phase 03` continues with contas service + routes + GET extrato.
+- **Last session:** 2026-06-13T06:35:00.000Z
+- **Stopped at:** Plan 03-02 complete (Contas API + service + 25 testes; 162/162 verde)
+- **Next action:** Execute Plan 03-03 — Movimentações API (POST/DELETE/extrato + provas matemáticas).
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
