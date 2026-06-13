@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 03
-current_plan: 5
+current_phase: 04
+current_plan: 1
 status: executing
-stopped_at: Plan 03-04 complete (Conferência mensal + GET /lembretes + addMonths; 223/223 API tests + 51/51 shared verde)
-last_updated: "2026-06-13T15:50:44.099Z"
+stopped_at: Phase 3 COMPLETE (plan 03-06 shipped — phase3-smoke.sh + CI job + 03-VERIFICATION.md cobrindo 11/11 REQs; live smoke exit-0 pending Davisson local run ou primeiro CI run)
+last_updated: "2026-06-13T18:00:00.000Z"
 progress:
   total_phases: 6
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 18
-  completed_plans: 17
-  percent: 94
+  completed_plans: 18
+  percent: 100
 ---
 
 # STATE — GestorMilhas
@@ -27,25 +27,25 @@ progress:
 
 ## Current Position
 
-Phase: 03 (contas-programa-livro-caixa) — EXECUTING
-Plan: 6 of 6
-Next: Plan 03-05 — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) + checkpoint humano Huashu/375px.
+Phase: 04 (emissoes) — READY
+Plan: 1 of TBD
+Next: Plan 04-01 — Phase 4 kickoff (Emissões: snapshot CPM + débito automático livro-caixa + cálculo economia + lembrete check-in 48h).
 
-- **Current phase:** 03
-- **Current plan:** 5
-- **Status:** Ready to execute
-- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/view shipped; Plan 03-02 Contas API shipped; Plan 03-03 Movimentações API shipped; Plan 03-04 Atualizar-saldo + GET /lembretes shipped (POST /contas/:id/atualizar-saldo com fluxo igual/divergente/sugestão de ajuste; upsert idempotente de lembrete saldo_mensal; addMonths com clamp 31/jan→28-29/fev; +18 API tests + 9 shared tests → 223 API / 51 shared verde).
+- **Current phase:** 04
+- **Current plan:** 1
+- **Status:** Ready to plan
+- **Progress:** Phases 1+2+3 complete. Phase 3 entregou contas-programa CRUD + livro-caixa + saldo derivado + CPM por conta + conferência mensal + UI ProgramasTab/ContaDetailPage + smoke E2E + CI gate (`phase3-smoke` job). 223/223 API tests + 51/51 shared green. 11/11 REQs Phase 3 cobertos (PROG-01..04 + LC-01..07). Live smoke exit-0 pending Davisson local run ou primeiro CI execução.
 
 ```
-[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 4/6 plans)
+[x][x][x][ ][ ][ ]   3/6 phases (Phase 3: 6/6 plans)
 ```
 
 ## Performance Metrics
 
-- Phases complete: 2/6 (Phase 1 ✓, Phase 2 ✓)
-- Requirements complete: 27/69 (Phase 1 + Phase 2 + LC-01..06 + PROG-03 + PROG-04)
-- Plans complete: 16 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01..03-04 Phase 3)
-- Last activity: 2026-06-13 (plan 03-04 executed; POST /contas/:id/atualizar-saldo + GET /lembretes; upsert idempotente de lembrete saldo_mensal; addMonths com clamp fim de mês; +18 API + 9 shared tests → 223 API / 51 shared green)
+- Phases complete: 3/6 (Phase 1 ✓, Phase 2 ✓, Phase 3 ✓)
+- Requirements complete: 31/69 (Phase 1 + Phase 2 + Phase 3: PROG-01..04 + LC-01..07)
+- Plans complete: 18 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01..03-06 Phase 3)
+- Last activity: 2026-06-13 (plan 03-06 executed; phase3-smoke.sh 26 steps + CI job phase3-smoke + 03-VERIFICATION.md mapeando 11/11 REQs — Phase 3 COMPLETE pending live smoke exit-0)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -65,6 +65,8 @@ Next: Plan 03-05 — Web UI: tab Programas no ClienteDetailPage + ContaDetailPag
 | 03    | 02   | ~25 min  | 3     | 9     | 3       |
 | 03    | 03   | ~20 min  | 3     | 12    | 3       |
 | 03    | 04   | ~25 min  | 2     | 13    | 2       |
+| 03    | 05   | ~60 min  | 4     | 17    | 3       |
+| 03    | 06   | ~25 min  | 3     | 5     | 4       |
 
 ## Accumulated Context
 

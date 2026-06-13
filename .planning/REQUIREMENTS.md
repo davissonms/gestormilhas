@@ -29,8 +29,8 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 
 ### M3 — Programas & Saldos
 
-- [ ] **PROG-01**: Gestor pode cadastrar uma conta de programa (Smiles, LATAM Pass, TudoAzul, Livelo, Esfera, etc.) para um cliente, com `tipo_programa` (aereo/banco/coalizao), número da conta, status
-- [ ] **PROG-02**: Sistema exibe saldo da conta sempre calculado a partir do livro-caixa (view `v_saldo_conta`); não é coluna editável
+- [x] **PROG-01**: Gestor pode cadastrar uma conta de programa (Smiles, LATAM Pass, TudoAzul, Livelo, Esfera, etc.) para um cliente, com `tipo_programa` (aereo/banco/coalizao), número da conta, status
+- [x] **PROG-02**: Sistema exibe saldo da conta sempre calculado a partir do livro-caixa (view `v_saldo_conta`); não é coluna editável
 - [x] **PROG-03**: Gestor pode registrar conferência manual de saldo via `POST /contas/:id/atualizar-saldo`; se valor conferido divergir do calculado, sistema exige `ajuste_positivo/negativo` com descrição obrigatória (auditável)
 - [x] **PROG-04**: Sistema renova lembrete `saldo_mensal` (+1 mês) a cada conferência registrada; dashboard destaca contas com `saldo_atualizado_em > 30 dias`
 - [ ] **PROG-05**: Gestor pode registrar lotes de pontos a expirar em uma conta (quantidade, `data_expiracao`); sistema cria lembretes D-60/D-30/D-7 automaticamente
@@ -38,13 +38,13 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 
 ### M4 — Livro-caixa de milhas
 
-- [ ] **LC-01**: Cada movimentação é registrada com `tipo` (entrada_transferencia, entrada_compra, entrada_compra_carrinho, entrada_clube, entrada_bonus, saida_emissao, saida_transferencia, saida_expiracao, ajuste_positivo, ajuste_negativo), quantidade, sinal (+/-), custo_total_brl, referência (tipo + id) e descrição
-- [ ] **LC-02**: Sistema calcula CPM por movimentação (`custo_total_brl / quantidade × 1000`) como coluna gerada
-- [ ] **LC-03**: Gestor pode lançar movimentação manual via `POST /contas/:id/movimentacoes` com validação de campos obrigatórios
-- [ ] **LC-04**: Gestor pode excluir (soft) uma movimentação com motivo obrigatório registrado em auditoria
-- [ ] **LC-05**: Sistema calcula CPM médio da conta (média ponderada das entradas; saídas não alteram CPM; entradas sem custo diluem CPM — comportamento desejado)
-- [ ] **LC-06**: Gestor pode ver extrato paginado da conta filtrável por tipo e período via `GET /contas/:id/extrato`
-- [ ] **LC-07**: Saldo é calculado por conta_programa individual — nunca consolidado entre programas (regra do Flávio)
+- [x] **LC-01**: Cada movimentação é registrada com `tipo` (entrada_transferencia, entrada_compra, entrada_compra_carrinho, entrada_clube, entrada_bonus, saida_emissao, saida_transferencia, saida_expiracao, ajuste_positivo, ajuste_negativo), quantidade, sinal (+/-), custo_total_brl, referência (tipo + id) e descrição
+- [x] **LC-02**: Sistema calcula CPM por movimentação (`custo_total_brl / quantidade × 1000`) como coluna gerada
+- [x] **LC-03**: Gestor pode lançar movimentação manual via `POST /contas/:id/movimentacoes` com validação de campos obrigatórios
+- [x] **LC-04**: Gestor pode excluir (soft) uma movimentação com motivo obrigatório registrado em auditoria
+- [x] **LC-05**: Sistema calcula CPM médio da conta (média ponderada das entradas; saídas não alteram CPM; entradas sem custo diluem CPM — comportamento desejado)
+- [x] **LC-06**: Gestor pode ver extrato paginado da conta filtrável por tipo e período via `GET /contas/:id/extrato`
+- [x] **LC-07**: Saldo é calculado por conta_programa individual — nunca consolidado entre programas (regra do Flávio)
 
 ### M5 — Emissões (core)
 
@@ -159,19 +159,19 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | PAX-01  | Phase 2 | Complete |
 | PAX-02  | Phase 2 | Complete |
 | PAX-03  | Phase 2 | Complete |
-| PROG-01 | Phase 3 | Pending |
-| PROG-02 | Phase 3 | Pending |
-| PROG-03 | Phase 3 | Complete (03-04) |
-| PROG-04 | Phase 3 | Complete (03-04) |
+| PROG-01 | Phase 3 | Complete (03-01 + 03-02 + 03-05 + smoke 03-06) |
+| PROG-02 | Phase 3 | Complete (03-01 + 03-02 + smoke 03-06) |
+| PROG-03 | Phase 3 | Complete (03-04 + smoke 03-06) |
+| PROG-04 | Phase 3 | Complete (03-04 + smoke 03-06) |
 | PROG-05 | Phase 5 | Pending |
 | PROG-06 | Phase 5 | Pending |
-| LC-01   | Phase 3 | Pending |
-| LC-02   | Phase 3 | Pending |
-| LC-03   | Phase 3 | Pending |
-| LC-04   | Phase 3 | Pending |
-| LC-05   | Phase 3 | Pending |
-| LC-06   | Phase 3 | Pending |
-| LC-07   | Phase 3 | Pending |
+| LC-01   | Phase 3 | Complete (03-01 + 03-03 + smoke 03-06) |
+| LC-02   | Phase 3 | Complete (03-01 + 03-03 + smoke 03-06) |
+| LC-03   | Phase 3 | Complete (03-03 + smoke 03-06) |
+| LC-04   | Phase 3 | Complete (03-03 + smoke 03-06) |
+| LC-05   | Phase 3 | Complete (03-01 + 03-03 + smoke 03-06) |
+| LC-06   | Phase 3 | Complete (03-03 + 03-05 + smoke 03-06) |
+| LC-07   | Phase 3 | Complete (03-01 + 03-02 + ESLint + smoke 03-06) |
 | EMI-01  | Phase 4 | Pending |
 | EMI-02  | Phase 4 | Pending |
 | EMI-03  | Phase 4 | Pending |

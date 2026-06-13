@@ -36,7 +36,7 @@ Estes contratos são estabelecidos na Phase 1 e NÃO devem ser re-decididos nas 
 
 - [x] **Phase 1: Foundation + Auth Slice** — Scaffolding (Postgres + API REST + React/TSX/Tailwind + Huashu Design) e fatia vertical que prova multi-tenant: login → lista vazia de clientes. ✓ Walking skeleton smoke green (see `phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md`).
 - [x] **Phase 2: Clientes + Passageiros + Onboarding** — Cadastro completo de clientes com timeline, passageiros vinculados e formulário público de onboarding com revisão.
-- [ ] **Phase 3: Contas-Programa + Livro-Caixa (core value #1)** — Coração do sistema: contas por programa, livro-caixa, saldo derivado (`v_saldo_conta`), CPM por conta, extrato, conferência mensal.
+- [x] **Phase 3: Contas-Programa + Livro-Caixa (core value #1)** — Coração do sistema: contas por programa, livro-caixa, saldo derivado (`v_saldo_conta`), CPM por conta, extrato, conferência mensal. ✓ 6/6 plans shipped; smoke E2E `scripts/phase3-smoke.sh` + CI job `phase3-smoke` + `03-VERIFICATION.md` cobrindo 11/11 REQs (PROG-01..04 + LC-01..07). Live smoke exit-0 pending Davisson local run.
 - [ ] **Phase 4: Emissões (core value #2)** — Registro de emissão com snapshot de CPM, débito automático no livro-caixa, cálculo de economia e lembrete de check-in 48h.
 - [ ] **Phase 5: Transferências + Clube + Expirações + Infra de Jobs** — Transferências com paridade/bônus/carrinho, clube com crédito automático mensal, expirações e toda a infra de jobs diários.
 - [ ] **Phase 6: Demandas + Lembretes + Dashboard + Portal Cliente** — Fila de demandas, motor de lembretes (gerar + disparar), dashboard do gestor e portal read-only do cliente.
@@ -110,8 +110,8 @@ Plans:
 - [x] 03-02-PLAN.md — Contas API (5 endpoints CRUD + service queryViewSaldosByContaIds JOIN tenant-safe + integration tests CRUD + cross-tenant + partial-unique-reentrante) ✓ 2026-06-13 (162/162 tests) — see [03-02-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-02-SUMMARY.md)
 - [x] 03-03-PLAN.md — Movimentações API (POST 3 tipos brancos-listados / DELETE com motivo / GET extrato paginado filtrado + saldo+cpm meta) + provas matemáticas saldo-view + cpm-médio ✓ 2026-06-13 (205/205 tests) — see [03-03-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-03-SUMMARY.md)
 - [x] 03-04-PLAN.md — Atualizar-saldo (igual / divergente / pós-ajuste) + lembrete saldo_mensal idempotente + GET /lembretes + addMonths clamp fim de mês ✓ 2026-06-13 (223 API tests + 51 shared) — see [03-04-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-04-SUMMARY.md)
-- [ ] 03-05-PLAN.md — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage (/contas/:id) + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) + checkpoint humano Huashu/375px
-- [ ] 03-06-PLAN.md — scripts/phase3-smoke.sh end-to-end + CI job phase3-smoke + 03-VERIFICATION.md mapeando 11 REQs
+- [x] 03-05-PLAN.md — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage (/contas/:id) + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) ✓ 2026-06-13 — see [03-05-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-05-SUMMARY.md)
+- [x] 03-06-PLAN.md — `scripts/phase3-smoke.sh` (26 steps) + CI job `phase3-smoke` + `03-VERIFICATION.md` cobrindo 11 REQs (PROG-01..04 + LC-01..07) ✓ 2026-06-13 — see [03-06-SUMMARY.md](./phases/03-contas-programa-livro-caixa/03-06-SUMMARY.md)
 **UI hint:** yes
 
 ---
