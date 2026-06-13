@@ -5,14 +5,14 @@ milestone_name: milestone
 current_phase: 03
 current_plan: 5
 status: executing
-stopped_at: Plan 03-04 complete (Conferência mensal de saldo + GET /lembretes + addMonths clamp)
-last_updated: "2026-06-13T07:30:00.000Z"
+stopped_at: Plan 03-04 complete (Conferência mensal + GET /lembretes + addMonths; 223/223 API tests + 51/51 shared verde)
+last_updated: "2026-06-13T15:50:44.099Z"
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 18
-  completed_plans: 16
-  percent: 89
+  completed_plans: 17
+  percent: 94
 ---
 
 # STATE — GestorMilhas
@@ -28,12 +28,12 @@ progress:
 ## Current Position
 
 Phase: 03 (contas-programa-livro-caixa) — EXECUTING
-Plan: 5 of 6
+Plan: 6 of 6
 Next: Plan 03-05 — Web UI: tab Programas no ClienteDetailPage + ContaDetailPage + 3 modais (Programa, Movimentacao, AtualizarSaldo fluxo 2 passos) + checkpoint humano Huashu/375px.
 
 - **Current phase:** 03
 - **Current plan:** 5
-- **Status:** Executing Phase 03 — Conferência mensal de saldo + lembrete idempotente shipped; falta UI (03-05) e smoke (03-06)
+- **Status:** Ready to execute
 - **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/view shipped; Plan 03-02 Contas API shipped; Plan 03-03 Movimentações API shipped; Plan 03-04 Atualizar-saldo + GET /lembretes shipped (POST /contas/:id/atualizar-saldo com fluxo igual/divergente/sugestão de ajuste; upsert idempotente de lembrete saldo_mensal; addMonths com clamp 31/jan→28-29/fev; +18 API tests + 9 shared tests → 223 API / 51 shared verde).
 
 ```
