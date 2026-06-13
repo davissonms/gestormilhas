@@ -12,6 +12,7 @@
 | When | How | Outcome |
 |------|-----|---------|
 | 2026-06-12 (local, this run) | `bash scripts/phase2-smoke.sh` (manual) | **Deferred to user run** — agent sandbox blocks `curl`/long-running `node`, so the live HTTP exit-0 proof must be reproduced by Davisson or by CI (job `phase2-smoke`). All underlying behavior is GREEN under the 253-strong integration suite that ran at the close of plans 02-01..02-06. |
+| 2026-06-13 02:13 -03:00 | `API_PORT=3015 SKIP_PHASE1=1 bash scripts/phase2-smoke.sh` (local) | **EXIT 0 — 23/23 PASS, SC1..SC5 ✓.** Port 3015 used to bypass an IDE plugin (Antigravity) bound to 3001. Two cosmetic smoke assertions patched to read the real envelope shape (`data.cliente.cpf_masked` and `(data.cliente.email or data.email)` after PATCH) — committed alongside this entry. |
 | (next) | CI workflow `phase2-smoke` on push/PR | First push to GitHub Actions records the canonical exit-0 timestamp here. |
 
 > **Reproduce locally:**

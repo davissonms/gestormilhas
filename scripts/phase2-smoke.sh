@@ -229,9 +229,9 @@ record "✓ 5. POST /clientes → 201 + titular auto-criado (PAX-01) + audit"
 # ─────────────────────────────────────────────────────────────────────────
 step "6. CLI-02 — GET /clientes/:id → idade derivada + cpf_masked"
 GET_RESP=$(curl -fsS -H "Authorization: Bearer $ACME_TOKEN" "$API_BASE/clientes/$CLIENT_A_ID")
-echo "$GET_RESP" | jq -e '.success == true and .data.cpf_masked != null and (.data.idade | type == "number") and .data.idade > 0' >/dev/null \
+echo "$GET_RESP" | jq -e '.success == true and .data.cliente.cpf_masked != null and (.data.cliente.idade | type == "number") and .data.cliente.idade > 0' >/dev/null \
   || fatal "GET /clientes/:id missing cpf_masked or idade > 0"
-IDADE=$(echo "$GET_RESP" | jq -r '.data.idade')
+IDADE=$(echo "$GET_RESP" | jq -r '.data.cliente.idade')
 echo "   cpf_masked + idade=$IDADE ✓"
 
 # CLI-02 prova: 'idade' column does NOT exist in clientes table.
@@ -268,7 +268,7 @@ PATCH_RESP=$(curl -fsS -X PATCH "$API_BASE/clientes/$CLIENT_A_ID" \
   -H "Authorization: Bearer $ACME_TOKEN" \
   -H 'Content-Type: application/json' \
   -d "{\"email\":\"$NEW_EMAIL\"}")
-echo "$PATCH_RESP" | jq -e --arg e "$NEW_EMAIL" '.success == true and .data.email == $e' >/dev/null \
+echo "$PATCH_RESP" | jq -e --arg e "$NEW_EMAIL" '.success == true and ((.data.email == $e) or (.data.cliente.email == $e))' >/dev/null \
   || fatal "PATCH email did not update"
 AUDIT_UPDATED=$(psql_db "SELECT COUNT(*) FROM audit_logs WHERE action='client_updated' AND entity_id='$CLIENT_A_ID';")
 assert_ge "$AUDIT_UPDATED" "1" "audit client_updated rows"
