@@ -21,13 +21,27 @@ export class ApiError extends Error {
   code: string;
   status: number;
   fieldErrors?: ApiErrorEntry[];
+  /**
+   * Envelope `data` payload preserved when the API returns a non-success envelope
+   * carrying additional context (e.g. 03-04 SALDO_DIVERGENTE → `{ saldo_calculado,
+   * saldo_informado, diferenca, sugestao_ajuste }`). The 03-05 web flow consumes
+   * this directly to render the diff modal — see AtualizarSaldoModal.
+   */
+  data?: unknown;
 
-  constructor(message: string, code: string, status: number, fieldErrors?: ApiErrorEntry[]) {
+  constructor(
+    message: string,
+    code: string,
+    status: number,
+    fieldErrors?: ApiErrorEntry[],
+    data?: unknown,
+  ) {
     super(message);
     this.name = 'ApiError';
     this.code = code;
     this.status = status;
     this.fieldErrors = fieldErrors;
+    this.data = data;
   }
 }
 
@@ -151,6 +165,7 @@ async function rawRequest<T>(
       first?.code ?? 'INTERNAL_ERROR',
       response.status,
       parsed.errors ?? undefined,
+      parsed.data ?? undefined,
     );
   }
 
@@ -252,6 +267,7 @@ async function publicRawRequest<T>(
       first?.code ?? 'INTERNAL_ERROR',
       response.status,
       parsed.errors ?? undefined,
+      parsed.data ?? undefined,
     );
   }
 
