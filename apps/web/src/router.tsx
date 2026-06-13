@@ -11,6 +11,7 @@ import { OnboardingLinkPage } from './features/onboarding/OnboardingLinkPage.js'
 import { OnboardingReviewPage } from './features/onboarding/OnboardingReviewPage.js';
 import { OnboardingPublicPage } from './features/onboarding-public/OnboardingPublicPage.js';
 import { OnboardingSuccessPage } from './features/onboarding-public/components/OnboardingSuccessPage.js';
+import { ContaDetailPage } from './features/contas/ContaDetailPage.js';
 
 const authed = (el: React.ReactNode) => (
   <RequireAuth>
@@ -26,6 +27,7 @@ const router = createBrowserRouter([
   { path: '/clientes/novo', element: authed(<ClienteFormPage mode="create" />) },
   { path: '/clientes/:id', element: authed(<ClienteDetailPage />) },
   { path: '/clientes/:id/editar', element: authed(<ClienteFormPage mode="edit" />) },
+  { path: '/contas/:id', element: authed(<ContaDetailPage />) },
   // Authenticated onboarding routes — placed BEFORE the public catch-all so
   // react-router-v6 prefers the static segments (`links`, `respostas`).
   { path: '/onboarding', element: authed(<OnboardingQueuePage />) },

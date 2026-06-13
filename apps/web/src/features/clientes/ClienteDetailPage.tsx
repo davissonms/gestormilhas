@@ -20,6 +20,7 @@ import {
 } from './api.js';
 import { PassageirosTab } from './components/PassageirosTab.js';
 import { TimelineTab } from './components/TimelineTab.js';
+import { ProgramasTab } from '../contas/ProgramasTab.js';
 
 export function ClienteDetailPage() {
   const { user } = useAuth();
@@ -153,6 +154,11 @@ export function ClienteDetailPage() {
             id: 'passageiros',
             label: 'Passageiros',
             content: <PassageirosTab clienteId={clienteId} isAdmin={isAdmin} />,
+          },
+          {
+            id: 'programas',
+            label: 'Programas',
+            content: <ProgramasTab clienteId={clienteId} />,
           },
           {
             id: 'timeline',
