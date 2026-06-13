@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 03 (not started)
-current_plan: 1 (to plan)
-status: completed
-stopped_at: Phase 3 context gathered
-last_updated: "2026-06-13T05:36:56.177Z"
+current_phase: 03
+current_plan: 2
+status: executing
+stopped_at: Plan 03-01 complete (schema + view + migration + tests)
+last_updated: "2026-06-13T06:10:00.000Z"
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 12
-  completed_plans: 12
-  percent: 100
+  total_plans: 18
+  completed_plans: 13
+  percent: 72
 ---
 
 # STATE — GestorMilhas
@@ -20,31 +20,32 @@ progress:
 ## Project Reference
 
 - **Core value:** Saldo de milhas rastreável + economia comprovada por emissão (livro-caixa como fonte de verdade).
-- **Current focus:** Phase 03 — contas-programa + livro-caixa (Phase 02 COMPLETE; awaiting human UI checkpoint to mark released)
+- **Current focus:** Phase 03 — contas-programa-livro-caixa
 - **Mode:** mvp (vertical slices end-to-end)
 - **Granularity:** standard
 - **Source of truth:** [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) v1.0
 
 ## Current Position
 
-Phase: 02 (clientes-passageiros-onboarding) — COMPLETE (all 7 plans shipped; smoke + VERIFICATION + CI gates in place)
-Next: Phase 03 (contas-programa + livro-caixa) planning + execution.
+Phase: 03 (contas-programa-livro-caixa) — EXECUTING
+Plan: 2 of 6
+Next: Plan 03-02 — service/route layer para conta_programa + GET extrato + JOIN com v_saldo_conta.
 
-- **Current phase:** 03 (not started)
-- **Current plan:** 1 (to plan)
-- **Status:** Phase 02 complete — awaiting human UI checkpoint (Huashu visual + 375px responsive) to declare Phase 02 _released_.
-- **Progress:** Phases 1 + 2 complete; Plans 02-01..02-07 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints + 8 UI primitives + 4 clientes pages + 5 onboarding routes + phase2-smoke.sh + CI job + VERIFICATION.md; 253/253 tests green).
+- **Current phase:** 03
+- **Current plan:** 2
+- **Status:** Executing Phase 03 — foundation shipped
+- **Progress:** Phases 1 + 2 complete; Plan 03-01 schema/migration/view/tests shipped (3 modelos + v_saldo_conta + cpm_brl GENERATED + 5 partial indexes + partial unique M-1 + tenant middleware/audit/logger/ESLint extensions + SEED_PROGRAMAS; 137/137 tests verdes).
 
 ```
-[x][x][ ][ ][ ][ ]   2/6 phases (Phase 2: 7/7 plans)
+[x][x][/][ ][ ][ ]   2/6 phases (Phase 3: 1/6 plans)
 ```
 
 ## Performance Metrics
 
 - Phases complete: 2/6 (Phase 1 ✓, Phase 2 ✓)
 - Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04 — todos os 10 REQs de Phase 2 marcados Complete)
-- Plans complete: 12 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2)
-- Last activity: 2026-06-12 (plan 02-07 executed; phase2-smoke.sh + CI job phase2-smoke + 02-VERIFICATION.md; 253/253 tests green; human UI checkpoint pendente)
+- Plans complete: 13 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2; 03-01 Phase 3)
+- Last activity: 2026-06-13 (plan 03-01 executed; schema + v_saldo_conta view + cpm_brl GENERATED + partial unique M-1 + 5 partial indexes + tenant/audit/logger/ESLint extensions + SEED_PROGRAMAS; 137/137 API tests green)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -60,6 +61,7 @@ Next: Phase 03 (contas-programa + livro-caixa) planning + execution.
 | 02    | 05   | ~40 min  | 3     | 28    | 3       |
 | 02    | 06   | ~50 min  | 3     | 21    | 3       |
 | 02    | 07   | ~25 min  | 4     | 4     | 1       |
+| 03    | 01   | ~12 min  | 2     | 10    | 2       |
 
 ## Accumulated Context
 
@@ -96,9 +98,9 @@ Next: Phase 03 (contas-programa + livro-caixa) planning + execution.
 
 ## Session Continuity
 
-- **Last session:** 2026-06-13T05:36:56.172Z
-- **Stopped at:** Phase 3 context gathered
-- **Next action:** Plan Phase 3 (contas-programa + livro-caixa) — Run `/gsd-plan-phase 03`.
+- **Last session:** 2026-06-13T06:10:00.000Z
+- **Stopped at:** Plan 03-01 complete (schema/migration/view/tests)
+- **Next action:** Execute Plan 03-02 — `/gsd-execute-phase 03` continues with contas service + routes + GET extrato.
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
