@@ -37,6 +37,44 @@ enum OnboardingStatus {
   descartado
 }
 
+// Phase 3 enums (D-02, D-04, D-10).
+enum TipoPrograma {
+  aereo
+  banco
+  coalizao
+}
+
+enum StatusContaPrograma {
+  ativa
+  inativa
+}
+
+enum MovimentacaoTipo {
+  entrada_transferencia
+  entrada_compra
+  entrada_compra_carrinho
+  entrada_clube
+  entrada_bonus
+  saida_emissao
+  saida_transferencia
+  saida_expiracao
+  ajuste_positivo
+  ajuste_negativo
+}
+
+enum LembreteCanal {
+  painel
+  email
+  whatsapp
+}
+
+enum LembreteStatus {
+  pendente
+  disparado
+  resolvido
+  ignorado
+}
+
 model Tenant {
   id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   nome       String
@@ -51,30 +89,33 @@ model Tenant {
   deleted_at DateTime?    @db.Timestamptz
   deleted_by String?      @db.Uuid
 
-  users          User[]
-  audit_logs     AuditLog[]
-  refresh_tokens RefreshToken[]
-  clientes       Cliente[]
-  passageiros    Passageiro[]
-  onboardings    FormularioOnboarding[]
+  users           User[]
+  audit_logs      AuditLog[]
+  refresh_tokens  RefreshToken[]
+  clientes        Cliente[]
+  passageiros     Passageiro[]
+  onboardings     FormularioOnboarding[]
+  contas_programa ContaPrograma[]
+  movimentacoes   MovimentacaoMilha[]
+  lembretes       Lembrete[]
 
   @@map("tenants")
 }
 
 model User {
-  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  tenant_id     String   @db.Uuid
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id     String    @db.Uuid
   email         String
   password_hash String
   nome          String
-  role          Role     @default(operador)
-  ativo         Boolean  @default(true)
-  created_at    DateTime @default(now()) @db.Timestamptz
-  updated_at    DateTime @updatedAt @db.Timestamptz
-  created_by    String?  @db.Uuid
-  updated_by    String?  @db.Uuid
+  role          Role      @default(operador)
+  ativo         Boolean   @default(true)
+  created_at    DateTime  @default(now()) @db.Timestamptz
+  updated_at    DateTime  @updatedAt @db.Timestamptz
+  created_by    String?   @db.Uuid
+  updated_by    String?   @db.Uuid
   deleted_at    DateTime? @db.Timestamptz
-  deleted_by    String?  @db.Uuid
+  deleted_by    String?   @db.Uuid
 
   tenant         Tenant         @relation(fields: [tenant_id], references: [id])
   refresh_tokens RefreshToken[]
@@ -162,6 +203,7 @@ model Cliente {
   tenant             Tenant                 @relation(fields: [tenant_id], references: [id])
   passageiros        Passageiro[]
   onboarding_origens FormularioOnboarding[]
+  contas_programa    ContaPrograma[]
 
   @@index([tenant_id])
   @@map("clientes")
@@ -215,4 +257,92 @@ model FormularioOnboarding {
 
   @@index([tenant_id, status])
   @@map("formularios_onboarding")
+}
+
+// Phase 3 — D-01..D-10.
+// NOTE: partial unique index `conta_tenant_programa_numero_unique_alive` on
+// (tenant_id, cliente_id, programa, COALESCE(numero_conta,'')) WHERE deleted_at IS NULL
+// is declared ONLY in the raw SQL migration `20260613000000_phase3_contas_programa_livro_caixa/migration.sql`.
+// DO NOT add @@unique here — full-row unique disagrees with partial-filtered index
+// and would block re-cadastro after soft-delete (M-1 pattern from Phase 2).
+model ContaPrograma {
+  id                     String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id              String              @db.Uuid
+  cliente_id             String              @db.Uuid
+  programa               String              @db.VarChar(80)
+  tipo_programa          TipoPrograma
+  numero_conta           String?             @db.VarChar(60)
+  saldo_atualizado_em    DateTime?           @db.Date
+  proximo_lembrete_saldo DateTime?           @db.Date
+  status                 StatusContaPrograma @default(ativa)
+  created_at             DateTime            @default(now()) @db.Timestamptz
+  updated_at             DateTime            @updatedAt @db.Timestamptz
+  created_by             String?             @db.Uuid
+  updated_by             String?             @db.Uuid
+  deleted_at             DateTime?           @db.Timestamptz
+  deleted_by             String?             @db.Uuid
+
+  tenant        Tenant              @relation(fields: [tenant_id], references: [id])
+  cliente       Cliente             @relation(fields: [cliente_id], references: [id])
+  movimentacoes MovimentacaoMilha[]
+
+  @@index([tenant_id])
+  @@map("conta_programa")
+}
+
+// NOTE: `cpm_brl` is declared as nullable DECIMAL(10,4) here so Prisma generates a
+// regular column; the raw SQL migration DROPs and re-ADDs it as
+// `GENERATED ALWAYS AS ((custo_total_brl / NULLIF(quantidade,0)) * 1000) STORED`
+// (D-03). Partial indexes idx_mov_conta_data, idx_mov_referencia live in the
+// migration SQL only (M-1 pattern).
+model MovimentacaoMilha {
+  id                String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id         String           @db.Uuid
+  conta_programa_id String           @db.Uuid
+  data_movimento    DateTime         @db.Date
+  tipo              MovimentacaoTipo
+  quantidade        BigInt
+  sinal             Int              @db.SmallInt
+  custo_total_brl   Decimal          @default(0) @db.Decimal(12, 2)
+  cpm_brl           Decimal?         @db.Decimal(10, 4)
+  referencia_tipo   String?          @db.VarChar(30)
+  referencia_id     String?          @db.Uuid
+  descricao         String?          @db.VarChar(255)
+  motivo_exclusao   String?
+  created_at        DateTime         @default(now()) @db.Timestamptz
+  updated_at        DateTime         @updatedAt @db.Timestamptz
+  created_by        String?          @db.Uuid
+  updated_by        String?          @db.Uuid
+  deleted_at        DateTime?        @db.Timestamptz
+  deleted_by        String?          @db.Uuid
+
+  tenant         Tenant        @relation(fields: [tenant_id], references: [id])
+  conta_programa ContaPrograma @relation(fields: [conta_programa_id], references: [id])
+
+  @@index([tenant_id])
+  @@map("movimentacao_milha")
+}
+
+model Lembrete {
+  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant_id     String         @db.Uuid
+  tipo          String         @db.VarChar(40)
+  entidade_tipo String         @db.VarChar(40)
+  entidade_id   String         @db.Uuid
+  cliente_id    String?        @db.Uuid
+  disparar_em   DateTime       @db.Timestamptz
+  canal         LembreteCanal  @default(painel)
+  status        LembreteStatus @default(pendente)
+  mensagem      String?        @db.VarChar(255)
+  created_at    DateTime       @default(now()) @db.Timestamptz
+  updated_at    DateTime       @updatedAt @db.Timestamptz
+  created_by    String?        @db.Uuid
+  updated_by    String?        @db.Uuid
+  deleted_at    DateTime?      @db.Timestamptz
+  deleted_by    String?        @db.Uuid
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id])
+
+  @@index([tenant_id])
+  @@map("lembretes")
 }

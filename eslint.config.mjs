@@ -92,6 +92,10 @@ export default [
             'apps/api/src/lib/encryption.ts',
             'apps/api/src/lib/audit.ts',
             'apps/api/src/routes/health.ts',
+            // Phase 3 D-08: services/contas.ts uses $queryRaw to JOIN
+            // v_saldo_conta (view sem tenant_id) with conta_programa cp
+            // filtering cp.tenant_id = ${ctx.tenantId}::uuid. JOIN tenant-safe.
+            'apps/api/src/services/contas.ts',
           ],
         },
       ],

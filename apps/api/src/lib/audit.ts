@@ -44,3 +44,17 @@ export async function audit(args: AuditArgs): Promise<void> {
     logger.error({ err, action: args.action }, 'audit: failed to write row');
   }
 }
+
+/**
+ * Phase 3 — D-24. Canonical action strings for the 7 new audit events.
+ * Plans 03-02/03/04 import these to avoid stringly-typed action params.
+ */
+export const AUDIT_ACTIONS = {
+  CONTA_PROGRAMA_CREATED: 'conta_programa_created',
+  CONTA_PROGRAMA_UPDATED: 'conta_programa_updated',
+  CONTA_PROGRAMA_ARCHIVED: 'conta_programa_archived',
+  MOVIMENTACAO_CREATED: 'movimentacao_created',
+  MOVIMENTACAO_ARCHIVED: 'movimentacao_archived',
+  SALDO_CONFIRMADO: 'saldo_confirmado',
+  SALDO_DIVERGENCIA_DETECTADA: 'saldo_divergencia_detectada',
+} as const;

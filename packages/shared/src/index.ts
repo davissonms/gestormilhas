@@ -10,3 +10,4 @@ export * from './types/historico.js';
 export * from './types/onboarding.js';
 export * from './cpf.js';
 export * from './age.js';
+export * from './programas.js';
