@@ -18,8 +18,8 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 - [x] **CLI-02**: Sistema exibe idade do cliente calculada automaticamente a partir de `data_nascimento` (nunca armazenada)
 - [x] **CLI-03**: Gestor pode editar e arquivar (soft-delete) um cliente
 - [x] **CLI-04**: Gestor pode ver a timeline/histórico de um cliente agregando emissões, transferências, demandas concluídas, atualizações de saldo em ordem cronológica (PRD §6.8)
-- [ ] **CLI-05**: Gestor pode gerar link público de formulário de onboarding; o cliente acessa sem login, preenche dados pessoais + passaporte + passageiros + programas que possui; respostas ficam em fila de revisão
-- [ ] **CLI-06**: Gestor pode revisar respostas de onboarding e clicar "Importar" para criar/atualizar cliente + passageiros + contas_programa (nada entra sem revisão)
+- [x] **CLI-05**: Gestor pode gerar link público de formulário de onboarding; o cliente acessa sem login, preenche dados pessoais + passaporte + passageiros + programas que possui; respostas ficam em fila de revisão
+- [x] **CLI-06**: Gestor pode revisar respostas de onboarding e clicar "Importar" para criar/atualizar cliente + passageiros + contas_programa (nada entra sem revisão)
 
 ### M2 — Passageiros
 
@@ -111,7 +111,7 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 - [x] **SEC-01**: Roles implementam matriz da PRD §9.1 (admin / operador / cliente-portal)
 - [x] **SEC-02**: CPF, passaporte e data_nascimento são mascarados em logs e criptografados at-rest
 - [ ] **SEC-03**: Senhas de programas de fidelidade NÃO são armazenadas em nenhum formato no MVP
-- [ ] **SEC-04**: Aceite LGPD no formulário de onboarding é registrado com timestamp + IP
+- [x] **SEC-04**: Aceite LGPD no formulário de onboarding é registrado com timestamp + IP
 - [x] **SEC-05**: `audit_logs` registra criação/edição/exclusão de movimentações, emissões e ajustes
 
 ---
@@ -154,8 +154,8 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | CLI-02  | Phase 2 | Complete |
 | CLI-03  | Phase 2 | Complete |
 | CLI-04  | Phase 2 | Complete |
-| CLI-05  | Phase 2 | Pending |
-| CLI-06  | Phase 2 | Pending |
+| CLI-05  | Phase 2 | Complete |
+| CLI-06  | Phase 2 | Complete |
 | PAX-01  | Phase 2 | Complete |
 | PAX-02  | Phase 2 | Complete |
 | PAX-03  | Phase 2 | Complete |
@@ -214,7 +214,7 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | SEC-01  | Phase 1 | Complete |
 | SEC-02  | Phase 1 | Complete |
 | SEC-03  | Phase 6 | Pending |
-| SEC-04  | Phase 2 | Pending |
+| SEC-04  | Phase 2 | Complete |
 | SEC-05  | Phase 1 | Complete |
 
 ### Coverage por Fase

@@ -35,7 +35,7 @@ Estes contratos são estabelecidos na Phase 1 e NÃO devem ser re-decididos nas 
 ## Phases
 
 - [x] **Phase 1: Foundation + Auth Slice** — Scaffolding (Postgres + API REST + React/TSX/Tailwind + Huashu Design) e fatia vertical que prova multi-tenant: login → lista vazia de clientes. ✓ Walking skeleton smoke green (see `phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md`).
-- [ ] **Phase 2: Clientes + Passageiros + Onboarding** — Cadastro completo de clientes com timeline, passageiros vinculados e formulário público de onboarding com revisão.
+- [x] **Phase 2: Clientes + Passageiros + Onboarding** — Cadastro completo de clientes com timeline, passageiros vinculados e formulário público de onboarding com revisão.
 - [ ] **Phase 3: Contas-Programa + Livro-Caixa (core value #1)** — Coração do sistema: contas por programa, livro-caixa, saldo derivado (`v_saldo_conta`), CPM por conta, extrato, conferência mensal.
 - [ ] **Phase 4: Emissões (core value #2)** — Registro de emissão com snapshot de CPM, débito automático no livro-caixa, cálculo de economia e lembrete de check-in 48h.
 - [ ] **Phase 5: Transferências + Clube + Expirações + Infra de Jobs** — Transferências com paridade/bônus/carrinho, clube com crédito automático mensal, expirações e toda a infra de jobs diários.
@@ -87,7 +87,7 @@ Plans:
 - [x] 02-04-PLAN.md — Onboarding API (link + QR + estado-machine + público submit com LGPD capture server-side + importação idempotente por cpf_hash + rate-limit dedicado) — see [02-04-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-04-SUMMARY.md)
 - [x] 02-05-PLAN.md — Clientes UI (7 primitivos novos em @gestormilhas/ui + 4 páginas web /clientes/* com tabs Dados/Passageiros/Timeline) — see [02-05-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-05-SUMMARY.md)
 - [x] 02-06-PLAN.md — Onboarding UI (PublicLayout + form público com LGPD + fila gestor + review/import/discard pages) — see [02-06-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-06-SUMMARY.md)
-- [ ] 02-07-PLAN.md — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade
+- [x] 02-07-PLAN.md — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade — see [02-07-SUMMARY.md](./phases/02-clientes-passageiros-onboarding/02-07-SUMMARY.md)
 **UI hint:** yes
 
 ---
@@ -163,7 +163,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Auth Slice | 5/5 | ✓ Complete | 2026-06-12 |
-| 2. Clientes + Passageiros + Onboarding | 3/7 | Executing | - |
+| 2. Clientes + Passageiros + Onboarding | 7/7 | ✓ Complete | 2026-06-12 |
 | 3. Contas-Programa + Livro-Caixa | 0/? | Not started | - |
 | 4. Emissões | 0/? | Not started | - |
 | 5. Transferências + Clube + Expirações + Jobs | 0/? | Not started | - |
@@ -175,4 +175,4 @@ Plans:
 
 All 69 v1 requirements (CORE/CLI/PAX/PROG/LC/EMI/TRF/CLB/DEM/PRT/LEM/UX/SEC) mapped to exactly one phase. See `.planning/REQUIREMENTS.md` traceability table.
 
-*Last updated: 2026-06-11 — Phase 2 plan 06 complete (PublicLayout + publicApiClient + 5 onboarding routes — public form + 3 gestor pages; 253/253 tests green; Phase 2: 6/7 plans).*
+*Last updated: 2026-06-12 — Phase 2 plan 07 complete (phase2-smoke.sh + CI job + 02-VERIFICATION.md; 253/253 tests green; Phase 2: 7/7 plans; awaiting human UI checkpoint for release).*

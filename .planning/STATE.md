@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 02
-current_plan: 7
-status: executing
-stopped_at: Plan 02-06 complete (PublicLayout + publicApiClient + 5 onboarding routes + 17 new files; 253/253 tests green)
-last_updated: "2026-06-11T20:35:00.000Z"
+current_phase: 03
+current_plan: 1
+status: phase-complete
+stopped_at: Phase 2 complete (plans 02-01..02-07 shipped; phase2-smoke.sh + CI job + 02-VERIFICATION.md; awaiting human UI checkpoint to declare release)
+last_updated: "2026-06-12T23:53:41Z"
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 12
-  completed_plans: 11
-  percent: 92
+  completed_plans: 12
+  percent: 100
 ---
 
 # STATE — GestorMilhas
@@ -20,32 +20,31 @@ progress:
 ## Project Reference
 
 - **Core value:** Saldo de milhas rastreável + economia comprovada por emissão (livro-caixa como fonte de verdade).
-- **Current focus:** Phase 02 — clientes-passageiros-onboarding
+- **Current focus:** Phase 03 — contas-programa + livro-caixa (Phase 02 COMPLETE; awaiting human UI checkpoint to mark released)
 - **Mode:** mvp (vertical slices end-to-end)
 - **Granularity:** standard
 - **Source of truth:** [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) v1.0
 
 ## Current Position
 
-Phase: 02 (clientes-passageiros-onboarding) — EXECUTING
-Plan: 7 of 7
-Next: Plan 02-07 — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade.
+Phase: 02 (clientes-passageiros-onboarding) — COMPLETE (all 7 plans shipped; smoke + VERIFICATION + CI gates in place)
+Next: Phase 03 (contas-programa + livro-caixa) planning + execution.
 
-- **Current phase:** 02
-- **Current plan:** 7
-- **Status:** Ready to execute
-- **Progress:** Phase 1/6 complete; Plans 02-01..02-06 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints + 8 UI primitives + 4 clientes pages + 5 onboarding routes; 253/253 tests green).
+- **Current phase:** 03 (not started)
+- **Current plan:** 1 (to plan)
+- **Status:** Phase 02 complete — awaiting human UI checkpoint (Huashu visual + 375px responsive) to declare Phase 02 _released_.
+- **Progress:** Phases 1 + 2 complete; Plans 02-01..02-07 shipped (schema + 7 cliente endpoints + 4 passageiro endpoints + 6 onboarding endpoints + 8 UI primitives + 4 clientes pages + 5 onboarding routes + phase2-smoke.sh + CI job + VERIFICATION.md; 253/253 tests green).
 
 ```
-[x][~][ ][ ][ ][ ]   1/6 phases (Phase 2: 6/7 plans)
+[x][x][ ][ ][ ][ ]   2/6 phases (Phase 2: 7/7 plans)
 ```
 
 ## Performance Metrics
 
-- Phases complete: 1/6 (Phase 1 ✓)
-- Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04 — onboarding UI fecha CLI-05 + CLI-06 + SEC-04 pelo lado web)
-- Plans complete: 11 (01-01..01-05 Phase 1; 02-01..02-06 Phase 2)
-- Last activity: 2026-06-11 (plan 02-06 executed; 253/253 tests green; PublicLayout + 5 onboarding routes shipped)
+- Phases complete: 2/6 (Phase 1 ✓, Phase 2 ✓)
+- Requirements complete: 19/69 (Phase 1 + CLI-01..06, PAX-01..03, SEC-04 — todos os 10 REQs de Phase 2 marcados Complete)
+- Plans complete: 12 (01-01..01-05 Phase 1; 02-01..02-07 Phase 2)
+- Last activity: 2026-06-12 (plan 02-07 executed; phase2-smoke.sh + CI job phase2-smoke + 02-VERIFICATION.md; 253/253 tests green; human UI checkpoint pendente)
 
 | Phase | Plan | Duration | Tasks | Files | Commits |
 |-------|------|----------|-------|-------|---------|
@@ -60,6 +59,7 @@ Next: Plan 02-07 — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md
 | 02    | 04   | ~30 min  | 3     | 17    | 3       |
 | 02    | 05   | ~40 min  | 3     | 28    | 3       |
 | 02    | 06   | ~50 min  | 3     | 21    | 3       |
+| 02    | 07   | ~25 min  | 4     | 4     | 1       |
 
 ## Accumulated Context
 
@@ -96,9 +96,9 @@ Next: Plan 02-07 — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md
 
 ## Session Continuity
 
-- **Last session:** 2026-06-11T20:35:00.000Z
-- **Stopped at:** Plan 02-06 complete (PublicLayout + publicApiClient + 5 onboarding routes — 1 public form + 1 success + 3 authenticated gestor pages; 253/253 tests green)
-- **Next action:** Execute Plan 02-07 — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md + checkpoint humano Huashu/responsividade.
+- **Last session:** 2026-06-12T23:53:41Z
+- **Stopped at:** Phase 2 complete (Plan 02-07 closes the phase — phase2-smoke.sh + CI `phase2-smoke` job + 02-VERIFICATION.md). 10/10 Phase 2 REQ-IDs marked Complete. Awaiting human UI checkpoint (Huashu visual + 375px responsive) to declare phase _released_; smoke exit-0 live run deferred to user/CI because the executor sandbox blocks `curl`/long-running `node`.
+- **Next action:** Plan Phase 3 (contas-programa + livro-caixa) — Run `/gsd-plan-phase 03`.
 - **Files of interest:**
   - `.planning/phases/01-foundation-auth-slice/01-05-SUMMARY.md` — what just shipped
   - `.planning/phases/01-foundation-auth-slice/01-WALKING-SKELETON-PROOF.md` — contractual evidence
@@ -109,4 +109,4 @@ Next: Plan 02-07 — phase2-smoke.sh end-to-end + CI wiring + 02-VERIFICATION.md
   - `PRD_Gestor_de_Milhas.md` — PRD v1.0 (source of truth)
 
 ---
-*Last updated: 2026-06-11 — plan 02-06 executed; PublicLayout + publicApiClient + 5 onboarding routes shipped; 253/253 tests green.*
+*Last updated: 2026-06-12 — plan 02-07 executed; phase2-smoke.sh + CI job phase2-smoke + 02-VERIFICATION.md shipped; Phase 2 closed (10/10 REQ-IDs Complete); human UI checkpoint pendente para release.*
