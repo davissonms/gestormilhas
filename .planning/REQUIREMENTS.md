@@ -31,8 +31,8 @@ Derivado de [PRD_Gestor_de_Milhas.md](../PRD_Gestor_de_Milhas.md) §2.1. Cada RE
 
 - [ ] **PROG-01**: Gestor pode cadastrar uma conta de programa (Smiles, LATAM Pass, TudoAzul, Livelo, Esfera, etc.) para um cliente, com `tipo_programa` (aereo/banco/coalizao), número da conta, status
 - [ ] **PROG-02**: Sistema exibe saldo da conta sempre calculado a partir do livro-caixa (view `v_saldo_conta`); não é coluna editável
-- [ ] **PROG-03**: Gestor pode registrar conferência manual de saldo via `POST /contas/:id/atualizar-saldo`; se valor conferido divergir do calculado, sistema exige `ajuste_positivo/negativo` com descrição obrigatória (auditável)
-- [ ] **PROG-04**: Sistema renova lembrete `saldo_mensal` (+1 mês) a cada conferência registrada; dashboard destaca contas com `saldo_atualizado_em > 30 dias`
+- [x] **PROG-03**: Gestor pode registrar conferência manual de saldo via `POST /contas/:id/atualizar-saldo`; se valor conferido divergir do calculado, sistema exige `ajuste_positivo/negativo` com descrição obrigatória (auditável)
+- [x] **PROG-04**: Sistema renova lembrete `saldo_mensal` (+1 mês) a cada conferência registrada; dashboard destaca contas com `saldo_atualizado_em > 30 dias`
 - [ ] **PROG-05**: Gestor pode registrar lotes de pontos a expirar em uma conta (quantidade, `data_expiracao`); sistema cria lembretes D-60/D-30/D-7 automaticamente
 - [ ] **PROG-06**: Job diário marca expirações vencidas não utilizadas como `expirado` e cria `saida_expiracao` no livro-caixa
 
@@ -161,8 +161,8 @@ Mapeamento REQ-ID → Phase. Cada REQ aparece em exatamente uma fase. Coverage: 
 | PAX-03  | Phase 2 | Complete |
 | PROG-01 | Phase 3 | Pending |
 | PROG-02 | Phase 3 | Pending |
-| PROG-03 | Phase 3 | Pending |
-| PROG-04 | Phase 3 | Pending |
+| PROG-03 | Phase 3 | Complete (03-04) |
+| PROG-04 | Phase 3 | Complete (03-04) |
 | PROG-05 | Phase 5 | Pending |
 | PROG-06 | Phase 5 | Pending |
 | LC-01   | Phase 3 | Pending |
