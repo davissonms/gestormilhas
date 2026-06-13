@@ -7,7 +7,7 @@ import { prismaBase } from '../../src/lib/prisma.js';
 
 export async function resetDb(): Promise<void> {
   await prismaBase.$executeRawUnsafe(
-    `TRUNCATE TABLE "formularios_onboarding", "passageiros", "clientes", "refresh_tokens", "audit_logs", "users", "tenants" RESTART IDENTITY CASCADE`,
+    `TRUNCATE TABLE "lembretes", "movimentacao_milha", "conta_programa", "formularios_onboarding", "passageiros", "clientes", "refresh_tokens", "audit_logs", "users", "tenants" RESTART IDENTITY CASCADE`,
   );
 }
 
