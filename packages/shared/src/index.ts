@@ -11,3 +11,5 @@ export * from './types/onboarding.js';
 export * from './cpf.js';
 export * from './age.js';
 export * from './programas.js';
+export * from './schemas/contas.js';
+export * from './types/contas.js';

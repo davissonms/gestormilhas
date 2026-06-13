@@ -123,9 +123,9 @@ describe('Phase 3 schema: v_saldo_conta view', () => {
       }>
     >(`SELECT * FROM v_saldo_conta WHERE conta_programa_id = $1::uuid`, conta.id);
     expect(rows).toHaveLength(1);
-    expect(rows[0].saldo).toBe(1200n);
-    expect(Number(rows[0].custo_acumulado_entradas)).toBe(35);
-    expect(rows[0].milhas_acumuladas_entradas).toBe(1500n);
+    expect(rows[0]!.saldo).toBe(1200n);
+    expect(Number(rows[0]!.custo_acumulado_entradas)).toBe(35);
+    expect(rows[0]!.milhas_acumuladas_entradas).toBe(1500n);
   });
 
   it('filters deleted_at IS NULL — soft-deleted mov não aparece no saldo', async () => {
