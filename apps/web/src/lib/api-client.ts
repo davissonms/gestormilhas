@@ -185,8 +185,8 @@ export const apiClient = {
   put<T, B = unknown>(path: string, body?: B, opts?: RequestOptions): Promise<T> {
     return rawRequest<T>('PUT', path, body ?? {}, opts);
   },
-  delete<T>(path: string, opts?: RequestOptions): Promise<T> {
-    return rawRequest<T>('DELETE', path, undefined, opts);
+  delete<T, B = unknown>(path: string, body?: B, opts?: RequestOptions): Promise<T> {
+    return rawRequest<T>('DELETE', path, body, opts);
   },
 };
 
